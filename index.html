@@ -90,7 +90,8 @@ dialog::backdrop{background:rgba(70,40,20,.45)}
 /* 0 타이틀 */
 .heart{position:relative;width:clamp(170px,min(28vw,calc((100svh - var(--vh) - var(--bar) - 290px)*1.08)),400px)}.heart img{width:100%;display:block}
 .st{position:absolute;width:clamp(26px,3vw,44px)}
-.chefs{display:flex;align-items:flex-end;gap:clamp(4px,2vw,30px)}.chefs img{height:clamp(84px,17vh,200px)}
+.chefs{display:flex;align-items:flex-end;gap:clamp(4px,2vw,30px)}.chefs img{height:clamp(76px,15svh,190px)}
+#s0{overflow:hidden}
 /* 1 편지 */
 .env{width:clamp(240px,min(34vw,50vh),470px);background:none;border:0;padding:0;cursor:pointer;animation:wob 1.6s ease-in-out infinite}
 .ew{position:relative;display:block;width:100%;aspect-ratio:1.527}
@@ -216,7 +217,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--blue);cursor:pointer
 .lw{display:flex;flex-direction:column;align-items:center;gap:10px}
 .lk{font-family:Pop,sans-serif;font-size:clamp(20px,2vw,28px);color:#fff;background:var(--red);border:5px solid #fff;border-radius:30px;padding:2px 22px;box-shadow:0 0 0 3px var(--br)}
 .lg{position:relative;width:min(620px,84vw,66svh);aspect-ratio:1}
-.lf{position:absolute;inset:0;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 10px 0 rgba(107,47,31,.2))}
+.lnsf{position:absolute;inset:0;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 10px 0 rgba(107,47,31,.2))}
 .lt{position:absolute;left:12%;top:12%;width:66%;height:66%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px}
 .lt span svg{width:clamp(46px,6vw,70px);height:auto}
 .lt b{font-family:Pop,sans-serif;font-weight:400;font-size:clamp(24px,min(3.4vw,5svh),46px);line-height:1.2;color:var(--br);text-wrap:balance}
@@ -360,7 +361,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--blue);cursor:pointer
   <div class="drape r" aria-hidden="true"><svg viewBox="0 0 600 1000" preserveAspectRatio="none" style="transform:scaleX(-1)"><rect width="600" height="1000" fill="url(#folds)"/><path d="M600 0 V1000" stroke="#fff" stroke-width="10"/><path d="M0 975 Q50 1000 100 975 T200 975 T300 975 T400 975 T500 975 T600 975 V1000 H0Z" fill="#94c477"/></svg></div>
   <div id="lens" hidden role="dialog" aria-live="assertive" tabindex="-1"><div class="lw">
 <span class="lk" id="lensK"></span>
-<div class="lg"><svg class="lf" viewBox="0 0 400 400" aria-hidden="true">
+<div class="lg"><svg class="lnsf" viewBox="0 0 400 400" aria-hidden="true">
 <line x1="300" y1="300" x2="385" y2="385" stroke="#6b2f1f" stroke-width="44" stroke-linecap="round"/><line x1="300" y1="300" x2="385" y2="385" stroke="#c98d57" stroke-width="30" stroke-linecap="round"/>
 <circle cx="180" cy="180" r="168" fill="#fffbe0" stroke="#6b2f1f" stroke-width="40"/><circle cx="180" cy="180" r="168" fill="none" stroke="#ec644a" stroke-width="24"/>
 <path d="M78 120 A120 120 0 0 1 150 66" fill="none" stroke="#fff" stroke-width="16" stroke-linecap="round" opacity=".9"/></svg>
@@ -448,7 +449,7 @@ function next(){if(box.classList.contains('typing')){clearInterval(typing);sayEl
   if(o.shout){light(who);burst(o.shout).then(run)}else run()}
 function ask(btns,msg){box.hidden=false;if(msg!==undefined){$('#nm').textContent=NAME[msg[0]];light(msg[0]);sayEl.classList.remove('big');type(msg[1])}
   box.classList.add('wait');acts.innerHTML='';btns.forEach(([t,cls,fn])=>{const b=document.createElement('button');b.className='btn '+(cls||'');b.innerHTML=t;b.onclick=e=>{e.stopPropagation();fn()};acts.appendChild(b)});measure()}
-function note(who,t){box.hidden=false;$('#nm').textContent=NAME[who];light(who);sayEl.classList.remove('big');type(t);box.classList.add('wait');measure()}
+function note(who,t){box.hidden=false;acts.innerHTML='';$('#nm').textContent=NAME[who];light(who);sayEl.classList.remove('big');type(t);box.classList.add('wait');measure()}
 box.addEventListener('click',e=>{if(bursting||e.target.closest('button,a'))return;if(box.classList.contains('wait')&&!box.classList.contains('typing'))return;next()});
 document.addEventListener('keydown',e=>{if((e.key===' '||e.key==='Enter')&&!box.hidden&&document.activeElement===document.body){e.preventDefault();box.click()}});
 
@@ -531,7 +532,9 @@ function enter5(){const f=$('#field');f.classList.remove('talk');f.querySelector
  const n=WIT.filter(w=>got.has(w.k)).length;
  if(n===5)ask([['강원도로 가자!','r',()=>go(6)]],['chef3','증거는 다 모았어!']);
  else say([['chef3','가는 길에 사과들이 많네. 왜 사과밭이 옮겨 갔는지 물어보자!']],()=>note('nar','무대 위를 돌아다니는 사과를 눌러서 <b>증거</b>를 모아요. ('+n+'/5)'))}
-function meet(i){if(talking)return;const o=W5[i],w=o.w;talking=true;const f=$('#field');f.classList.add('talk');W5.forEach(x=>x.el.classList.toggle('me',x===o));
+function meet(i){if(talking)return;const o=W5[i],w=o.w;
+ if(got.has(w.k)){note('chef3',`<b>${w.k}</b> 증거는 이미 챙겼어. 다른 사과에게 물어보자! (${WIT.filter(x=>got.has(x.k)).length}/5)`);return}
+ talking=true;const f=$('#field');f.classList.add('talk');W5.forEach(x=>x.el.classList.toggle('me',x===o));
  NAME.wit='증인 · '+w.k;
  say([['wit',w.say]],()=>{const fr=FACT[w.k];$('#wcard').classList.remove('fly');
   $('#wcard').innerHTML=`<div class="card new"><span style="font-size:18px;color:#fff;background:${RED};border-radius:20px;padding:0 12px">증거 카드 · ${w.k}</span><span class="ic" style="background:${TINT[w.k]}">${icon(w.k,64)}</span><b>${w.big}</b><span class="chip2">${w.chip}</span><p>${w.short}</p><small class="src">${fr.s}</small></div>`;
@@ -614,7 +617,7 @@ const CUE={
  8:{k:'사건 정리',i:'사과값',t:'날씨는 이유 <em>하나</em>,<br>모은 증거는 <em>다섯</em>',s:'이제 농장주에게 따지러 가요!'}};
 function lens(i){return new Promise(res=>{const c=CUE[i],L=$('#lens');$('#lensK').textContent=c.k;$('#lensI').innerHTML=icon(c.i,70);$('#lensT').innerHTML=c.t;$('#lensS').textContent=c.s;
  L.hidden=false;L.classList.remove('go');void L.offsetWidth;L.classList.add('go');L.focus();
- const done=()=>{L.hidden=true;L.onclick=null;L.onkeydown=null;res()};setTimeout(()=>{L.onclick=done;L.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();done()}}},350)})}
+ const done=()=>{L.hidden=true;L.onclick=null;L.onkeydown=null;res()};setTimeout(()=>{L.onclick=done;L.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();done()}}},150)})}
 function go(i,back,quick){if(i===cur)return;if(!back&&cur>=0)hist.push(cur);
  if(RM&&CUE[i]&&!back){lens(i).then(()=>show(i));return}
  if(RM||cur<0||quick){show(i);return}
