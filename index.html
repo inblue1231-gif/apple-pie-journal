@@ -5,8 +5,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
-/* VOICE: 쥬니버 플래시 인형극. 귀엽게, 숫자는 정확하게, 초등학생도 알아듣는 말
-   IDEA: 초록 띠 무대의 사과 인형극. 장면이 바뀔 때마다 커튼이 닫혔다 열리고, 말은 아래 대화창으로 한다
+/* VOICE: 쥬니버 플래시 게임 느낌. 귀엽게, 숫자는 정확하게, 초등학생도 알아듣는 말
+   IDEA: 초록 띠 무대의 사과 이야기. 장면이 바뀔 때마다 커튼이 닫혔다 열리고, 말은 아래 대화창으로 한다
    PICTURE: 배경막 + 양옆 배우 + 가운데 소품(편지·지도·카드·사과게임)
    COLOUR: 노랑 무대 #fff788, 초록 띠 #b8da79, 대화창 #cee69e 점선 #8dc18d, 사과 빨강 #ec644a, 갈색 선 #6b2f1f
    TYPE: 그리운 팝콘(이름·버튼·숫자) + 메모먼트 꾹꾹(대사·설명)  LAYOUT: 위 띠, 가운데 소품, 아래 대화창. 말하는 배우만 밝게, 나머지는 그림자 */
@@ -300,6 +300,33 @@ input[type=range]{width:100%;height:44px;accent-color:var(--blue);cursor:pointer
 .survey-echo{max-width:420px;background:#fffdf0;border:2px solid #9abf78;border-radius:16px;padding:12px 16px;font-size:18px;line-height:1.5;text-align:left}
 .survey-echo[hidden]{display:none}.survey-echo small{display:block;font-size:14px;opacity:.8;margin-top:4px}
 /* 휴대폰 세로: 가운데 소품이 넓게, 배우는 말할 때만 대화창 위로 올라온다 */
+
+/* ── 한 화면에 들어오게 ── */
+.heart{width:clamp(150px,min(26vw,calc((100svh - var(--vh) - var(--bar) - 340px)*1.08)),380px)}
+.timeline .ends,.bookpage .src{font-size:18px}
+#s4 .news{width:min(900px,100%)}
+#s4 .hl{margin:4px 0}
+#s4 .nmap .map{width:clamp(170px,calc((100svh - var(--vh) - var(--bar) - var(--boxh) - 230px)*.84),320px)}
+#s4 .ntext p{margin:0 0 6px}#s4 .ntext{line-height:1.5}
+#s4 .timeline{margin:8px 0 0;padding:6px 12px}
+#s3 .map{width:clamp(190px,min(26vw,calc((100svh - var(--vh) - var(--bar) - var(--boxh) - 60px)*.84)),360px)}
+#s7 .map{width:clamp(180px,min(24vw,calc((100svh - var(--vh) - var(--bar) - var(--boxh) - 210px)/1.04)),340px)}
+#s7 .timeline{margin:8px 0 0;padding:6px 12px}#s7 .panel .hint{font-size:18px;margin-top:4px}
+#s7 .side{max-width:440px;gap:8px}#s7 .side h2{font-size:clamp(22px,2.2vw,32px)}#s7 .bars{gap:6px}#s7 .br .tk{height:28px}
+#s7 .fieldnote{padding:8px 12px;line-height:1.4}
+.vrow{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:clamp(10px,2vw,22px);align-items:start;width:min(1080px,100%)}
+.vrow .fieldnote{width:auto}
+#s8 h2{font-size:clamp(22px,2.4vw,34px)}
+.line img{height:clamp(48px,9svh,110px)}
+.bookpage{min-height:0;padding:10px 4px 8px}.bookpage p{margin:8px 0 6px}
+.notebook{padding:12px 20px 12px 46px}
+.srcbox{width:min(780px,100%)}.srcbox summary{cursor:pointer;font-family:Pop,sans-serif;font-size:18px;text-align:center;list-style:none;padding:4px}.srcbox summary::-webkit-details-marker{display:none}
+.srcbox summary::after{content:" ▼"}.srcbox[open] summary::after{content:" ▲"}
+#s7 .panel .timeline,#s4 .ntext .timeline{width:auto}
+#s7 .panel{max-width:min(380px,100%)}
+#box{min-height:clamp(104px,14vh,150px)!important;padding-top:clamp(46px,5.2vh,56px)!important;padding-bottom:28px!important}
+#s10 .banner{font-size:clamp(22px,2.4vw,34px);padding:4px 24px}
+@media (max-width:1180px){.vrow{grid-template-columns:1fr}.vrow .fieldnote{padding:8px 12px;line-height:1.4}}
 @media (min-width:761px) and (max-width:1250px){:root{--chh:clamp(130px,23vh,250px)}.side{max-width:340px}.bars{width:min(340px,86vw)}#s4 .side{width:min(340px,86vw)!important}}
 #more{position:absolute;z-index:5;right:max(3vw,12px);bottom:calc(var(--bar) + var(--boxh) + 12px);font-family:Pop;font-size:18px;color:#fff;background:var(--br);border:3px solid #fff;border-radius:22px;padding:6px 16px;cursor:pointer;animation:hop 1.2s infinite}
 #more[hidden]{display:none}@keyframes hop{50%{transform:translateY(-5px)}}
@@ -327,6 +354,20 @@ input[type=range]{width:100%;height:44px;accent-color:var(--blue);cursor:pointer
   .bookpage{min-height:235px}.bookpage p{font-size:19px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+@media (max-width:760px),(max-aspect-ratio:4/5){
+  :root{--chh:clamp(64px,9vh,96px)}
+  .sc{bottom:calc(var(--bar) + var(--boxh) + var(--chh)*.5)!important}
+  .slot{bottom:calc(var(--bar) + var(--boxh) - 18px)}
+  #s3 .map{width:min(56vw,calc((100svh - var(--vh) - var(--bar) - var(--boxh) - var(--chh)*.78 - 190px)*.84));min-width:150px}
+  #s4 .ncols{flex-direction:row;align-items:flex-start}#s4 .ntext{border-top:0;border-left:2px solid #d9c8a8;padding:0 0 0 8px;font-size:18px}
+  #s4 .nmap .map{width:38vw;min-width:0}#s4 .nyr{font-size:24px}#s4 .news{padding:4px 10px 8px}
+  #s7 .map{width:min(50vw,calc((100svh - var(--vh) - var(--bar) - var(--boxh) - var(--chh)*.78 - 330px)/1.04));min-width:140px}
+  #s7 .panel{max-width:100%}
+  #s8 .vgrid{gap:4px;padding:8px 10px}#s8 .per{line-height:1.25;margin-bottom:2px}#s8 h2{font-size:22px}
+  #s8 .vrow .fieldnote{font-size:18px}
+  #s3 .side .fieldnote,#s3 .side p{font-size:18px;line-height:1.4}
+}
 </style></head><body>
 <div id="app">
   <div id="back"></div><div id="veil"></div>
@@ -338,7 +379,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--blue);cursor:pointer
       <svg class="st" style="left:-12%;top:30%" viewBox="-12 -12 24 24"><use href="#star"/></svg>
       <svg class="st" style="right:-14%;top:22%" viewBox="-12 -12 24 24"><use href="#star"/></svg>
       <svg class="st" style="right:-4%;top:42%;width:clamp(34px,4vw,58px)" viewBox="-12 -12 24 24"><use href="#star"/></svg></div>
-    <p class="hint">우리가 먹는 사과는 어디서 올까요? 사과파이 가게 식구들과 자료를 따라가는 인형극이에요.</p>
+    <p class="hint">우리가 먹는 사과는 어디서 올까요? 사과파이 가게 식구들과 함께 자료를 따라가 봐요.</p>
     <p class="hint" style="font-size:16px;margin:0">편지와 대화는 꾸민 이야기예요. 숫자는 출처를 밝힌 자료로 확인했어요.</p>
     <div class="row"><button class="btn" id="howBtn">하는 법</button><button class="btn r" id="start">시작!</button></div>
     <div class="chefs" aria-hidden="true"><img src="img/chef1.webp" alt=""><img src="img/chef2.webp" alt=""><img src="img/chef3.webp" alt=""></div>
@@ -365,8 +406,8 @@ input[type=range]{width:100%;height:44px;accent-color:var(--blue);cursor:pointer
       <div class="ntext"><p id="newsFact"><b>한 해 평균 기온 11.7℃ 기준선</b>을 연도 막대를 움직여 확인해 보세요. 이 선은 사과 재배의 적정 온도가 아니에요.</p>
         <p>그렇다면 사과밭도 이 선을 따라 <b>북쪽으로</b> 옮겨 갔을까?</p>
         <p class="ncap">자료: Open-Meteo ERA5로 직접 계산</p>
-        <button class="btn" id="replay" hidden>1975년으로</button></div>
-    </div><div class="timeline"><label for="year4">기온 기준선의 연도 <strong id="year4Label">1975년</strong></label><input type="range" id="year4" min="0" max="50" value="0" aria-label="기온 기준선 연도 선택"><div class="ends"><span>1975</span><span>2025</span></div></div></article></div></section>
+        <button class="btn" id="replay" hidden>1975년으로</button><div class="timeline"><label for="year4">기온 기준선의 연도 <strong id="year4Label">1975년</strong></label><input type="range" id="year4" min="0" max="50" value="0" aria-label="기온 기준선 연도 선택"><div class="ends"><span>1975</span><span>2025</span></div></div></div>
+    </div></article></div></section>
 
   <!-- 5 증인: 돌아다니는 사과를 눌러 단서 모으기 -->
   <section class="sc wide" id="s5"><div class="field" id="field"><div class="tray" id="tray" aria-label="모은 단서"></div><div class="wcard" id="wcard"></div></div></section>
@@ -374,16 +415,16 @@ input[type=range]{width:100%;height:44px;accent-color:var(--blue);cursor:pointer
   <!-- 7 반전 -->
   <section class="sc" id="s7"><div class="in"><div class="mapwrap">
      <div class="panel"><svg class="map" id="map7" viewBox="-60 -4 456 474" role="img" aria-label="연도 막대로 비교하는 기온 기준선과 재배면적 중심 지도"></svg>
-       <div class="leg" style="margin-top:6px"><span><i style="background:var(--blue)"></i>11.7℃ 기준선 (기온은 2025년까지)</span><span><i style="background:var(--red);border-radius:50%;width:14px"></i>사과밭 면적 중심</span></div></div>
+       <div class="leg" style="margin-top:6px"><span><i style="background:var(--blue)"></i>11.7℃ 기준선 (기온은 2025년까지)</span><span><i style="background:var(--red);border-radius:50%;width:14px"></i>사과밭 면적 중심</span></div><div class="timeline"><label for="year7">사과밭의 연도 <strong id="year7Label">1975년</strong></label><input type="range" id="year7" min="0" max="51" value="0" aria-label="사과밭 면적 비교 연도 선택"><div class="ends"><span>1975</span><span>2026</span></div></div><p class="hint">2026년 사과밭은 2025년 기온과 비교합니다.</p></div>
      <div class="side"><h2 style="text-align:left">사과밭 넓이를 100칸으로 나누면?</h2><div class="bars" id="bars"></div>
-       <div class="leg"><span><i style="background:repeating-linear-gradient(135deg,#e7dcc3 0 6px,#f6efdc 6px 12px);border:2px dashed var(--br)"></i>1975년</span><span><i style="background:var(--red)"></i><span id="shareYear">1975년</span></span></div></div>
-   </div><div class="timeline"><label for="year7">사과밭의 연도 <strong id="year7Label">1975년</strong></label><input type="range" id="year7" min="0" max="51" value="0" aria-label="사과밭 면적 비교 연도 선택"><div class="ends"><span>1975</span><span>2026</span></div></div><p class="hint">2026년 사과밭은 2025년 기온과 비교합니다.</p><div class="fieldnote" id="shareReveal" hidden><b>61칸은 ‘비중’이에요. 밭이 늘었다는 뜻은 아니에요.</b><br>농촌진흥청 자료에서 대구·경북 사과밭은 1993년 36,021ha에서 2023년 20,151ha로 44% 줄었어요. 다른 곳의 감소와 함께 보면 몫이 커질 수 있어요.<small class="src">1993~2023년 면적 자료 · <a href="https://rda.go.kr/board/board.do?boardId=farmprmninfo&amp;dataNo=100000790196&amp;mode=updateCnt&amp;prgId=day_farmprmninfoEntry" target="_blank" rel="noopener">농촌진흥청, 2023</a></small></div></div></section>
+       <div class="leg"><span><i style="background:repeating-linear-gradient(135deg,#e7dcc3 0 6px,#f6efdc 6px 12px);border:2px dashed var(--br)"></i>1975년</span><span><i style="background:var(--red)"></i><span id="shareYear">1975년</span></span></div><div class="fieldnote" id="shareReveal" hidden><b>61칸은 ‘비중’이에요. 밭이 늘었다는 뜻은 아니에요.</b><br>농촌진흥청 자료에서 대구·경북 사과밭은 1993년 36,021ha에서 2023년 20,151ha로 44% 줄었어요. 다른 곳의 감소와 함께 보면 몫이 커질 수 있어요.<small class="src">1993~2023년 면적 자료 · <a href="https://rda.go.kr/board/board.do?boardId=farmprmninfo&amp;dataNo=100000790196&amp;mode=updateCnt&amp;prgId=day_farmprmninfoEntry" target="_blank" rel="noopener">농촌진흥청, 2023</a></small></div></div>
+   </div></div></section>
 
   <!-- 8 강원 V -->
   <section class="sc" id="s8"><div class="in">
     <h2>강원 사과밭은 쭉 늘었을까?</h2>
-    <div class="panel vgrid" style="width:min(980px,100%)" id="vchart" role="img" aria-label="춘천 기온은 계속 오르고, 강원 사과밭 넓이는 줄었다가 다시 늘어난 그림"></div>
-    <div class="fieldnote"><b>실제로 양구로 간 농부도 있어요.</b><br>경북 영천에서 사과를 키우던 박현수 씨는 2018년 양구에 땅을 샀고 2020년부터 사과나무를 심었어요. 한 농부의 선택이 전국의 변화 전체를 설명하지는 않아요.<small class="src"><a href="https://dgmbc.com/NewsArticle/616883" target="_blank" rel="noopener">대구MBC, 2024</a></small></div>
+    <div class="vrow"><div class="panel vgrid" id="vchart" role="img" aria-label="춘천 기온은 계속 오르고, 강원 사과밭 넓이는 줄었다가 다시 늘어난 그림"></div>
+    <div class="fieldnote"><b>실제로 양구로 간 농부도 있어요.</b><br>경북 영천에서 사과를 키우던 박현수 씨는 2018년 양구에 땅을 샀고 2020년부터 사과나무를 심었어요. 한 농부의 선택이 전국의 변화 전체를 설명하지는 않아요.<small class="src"><a href="https://dgmbc.com/NewsArticle/616883" target="_blank" rel="noopener">대구MBC, 2024</a></small></div></div>
   </div></section>
 
   <!-- 9 대면 -->
@@ -402,10 +443,10 @@ input[type=range]{width:100%;height:44px;accent-color:var(--blue);cursor:pointer
       <div class="bookcontrols"><button id="notePrev" type="button">◀ 이전 장</button><button id="noteNext" type="button">다음 장 ▶</button></div>
     </div>
     <div class="row"><button class="btn" id="again">다시 보기</button><a class="btn b" href="https://claude.ai/artifact/HruyBZsKYH7HaNVfm9HmeW" target="_blank" rel="noopener">1편 탐험일지</a></div>
-     <p class="note">편지와 대화, 50% 가격 인상은 꾸민 이야기예요. 아래 수치는 실제 자료에 기반해요. 다섯 단서가 각각 전국 재배지 변화에 끼친 영향을 계산한 것은 아니에요.<br>
+     <details class="srcbox"><summary>자료 출처와 설명 보기</summary><p class="note">편지와 대화, 50% 가격 인상은 꾸민 이야기예요. 아래 수치는 실제 자료에 기반해요. 다섯 단서가 각각 전국 재배지 변화에 끼친 영향을 계산한 것은 아니에요.<br>
      재배면적: 통계청 KOSIS 시도별 사과 재배면적(1975~2026년). '사과밭 한가운데'는 시도별 넓이로 계산한 값이라, 농부들이 실제로 옮겨 간 길은 아니에요. '100칸'은 전국 사과밭 넓이를 100으로 나눈 몫이에요. 각 지역의 칸 수는 반올림해 합계가 100과 다를 수 있어요.<br>
      기온: Open-Meteo ERA5 지역별 한 해 평균 기온(1971~2025년). 2026년 사과밭에는 2025년 기온을 대입했어요. 11.7℃ 선은 옛날과 지금을 비교하려고 정한 기준선이고, 사과 키우기에 알맞은 온도라는 뜻은 아니에요.<br>
-    기사: <span id="refs"></span></p>
+    기사: <span id="refs"></span></p></details>
   </div></section>
 
   <div class="slot l" id="slotL"><img alt=""><svg id="band" viewBox="0 0 60 30" style="position:absolute;width:24%;left:58%;top:52%;transform:rotate(-20deg)"><rect x="2" y="4" width="56" height="22" rx="11" fill="#f6d5b0" stroke="#6b2f1f" stroke-width="2.5"/><rect x="22" y="4" width="16" height="22" fill="#fbe7cf" stroke="#6b2f1f" stroke-width="2"/></svg></div>
@@ -662,15 +703,15 @@ function draw7(t){const n=YR.length-1,f=t*n,i=Math.min(n,Math.floor(f)),k=f-i,a=
     ['nar',mine],['chef1','기온만 따라 북쪽으로 옮긴 건 아니었구나!',{big:1}]],()=>ask([['강원 변화 더 보기','r',()=>go(7)]]))});
 
 /* 8 강원 V: 기온은 계속 올랐는데 강원 사과밭은 줄었다 늘었다 */
-function enterV(){const T=[10.5,11.0,11.7],A=[1536,114,2214],X=[50,150,250],ty=t=>94-(t-10.3)/1.6*84,ay=a=>100-a/2400*88;
+function enterV(){const VH=innerWidth<=760?60:104,T=[10.5,11.0,11.7],A=[1536,114,2214],X=[50,150,250],ty=t=>(VH-10)-(t-10.3)/1.6*(VH-20),ay=a=>(VH-4)-a/2400*(VH-16);
  const dots=(ys,c,r)=>ys.map((y,i)=>`<circle cx="${X[i]}" cy="${y.toFixed(1)}" r="${r}" fill="${c}" stroke="#fff" stroke-width="3"/>`).join('');
  const v=$('#vchart');v.classList.remove('drawn');
   v.innerHTML=`<div><div class="vh bl">춘천 기온 · 각 기간의 평균<span>계속 올랐어요 ↑</span></div>
- <svg class="vl" viewBox="0 0 300 104" aria-hidden="true"><polyline points="${X.map((x,i)=>x+','+ty(T[i]).toFixed(1)).join(' ')}" fill="none" stroke="${BLUE}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>${dots(T.map(ty),BLUE,7)}</svg>
+ <svg class="vl" viewBox="0 0 300 ${VH}" aria-hidden="true"><polyline points="${X.map((x,i)=>x+','+ty(T[i]).toFixed(1)).join(' ')}" fill="none" stroke="${BLUE}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>${dots(T.map(ty),BLUE,7)}</svg>
  <div class="v3">${T.map(t=>`<b class="bl">${t.toFixed(1)}℃</b>`).join('')}</div>
-  <div class="v3 per"><span>1975~1981년</span><span>1981~2007년</span><span>2007~2025년</span></div></div>
+  <div class="v3 per"><span>1975~<wbr>1981년</span><span>1981~<wbr>2007년</span><span>2007~<wbr>2025년</span></div></div>
   <div><div class="vh rd">강원 전체 사과밭 넓이 · 해당 연도<span>줄었다가 다시 늘었어요</span></div>
- <svg class="vl two" viewBox="0 0 300 104" aria-hidden="true"><polyline points="${X.map((x,i)=>x+','+ay(A[i]).toFixed(1)).join(' ')}" fill="none" stroke="${RED}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>${dots(A.map(ay),RED,8)}</svg>
+ <svg class="vl two" viewBox="0 0 300 ${VH}" aria-hidden="true"><polyline points="${X.map((x,i)=>x+','+ay(A[i]).toFixed(1)).join(' ')}" fill="none" stroke="${RED}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>${dots(A.map(ay),RED,8)}</svg>
  <div class="v3"><b class="rd">1,536ha</b><b class="rd">114ha</b><b class="rd">2,214ha</b></div>
  <div class="v3 per"><span>1981년<br>축구장 약 2,150개</span><span>2007년<br>축구장 약 160개</span><span>2026년<br>축구장 약 3,100개</span></div></div>`;
  void v.offsetWidth;v.classList.add('drawn');
@@ -715,7 +756,7 @@ const SC=$$('.sc'),N=SC.length;let cur=-1,hist=[];
 $('#dots').innerHTML=SC.map(()=>'<b></b>').join('');
 function setBack(k){$('#back').innerHTML=`<svg viewBox="0 0 1440 1024" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${BD[k]}</svg>`}
 const VEIL={3:.25,4:.35,5:0,6:.3,7:.4,8:.15};
-function show(i){const d=S[i];$('#app').style.setProperty('--veil',VEIL[i]||0);$('#act').classList.toggle('big',i===0);SC.forEach((s,j)=>s.classList.toggle('on',j===i));$('#act').textContent=d.act;setBack(d.bd);SC[i].scrollTop=0;
+function show(i){requestAnimationFrame(()=>requestAnimationFrame(fitScene));const d=S[i];$('#app').style.setProperty('--veil',VEIL[i]||0);$('#act').classList.toggle('big',i===0);SC.forEach((s,j)=>s.classList.toggle('on',j===i));$('#act').textContent=d.act;setBack(d.bd);SC[i].scrollTop=0;
  $$('#dots b').forEach((b,j)=>b.classList.toggle('on',j<=i));$('#prev').style.visibility=i?'visible':'hidden';cur=i;
  clearInterval(typing);queue=[];after=null;acts.innerHTML='';$('#burst').hidden=true;bursting=false;
  if(d.L!==undefined||d.R!==undefined)setCast(d.L||null,d.R||null);d.enter()}
@@ -741,6 +782,15 @@ $('#again').onclick=()=>{got.clear();$('#ncount').textContent=0;guess=null;$('#s
 function moreCheck(){const s=SC[cur];if(!s){return}const m=s.scrollHeight-s.clientHeight-s.scrollTop>24;$('#more').hidden=!m}
 SC.forEach(s=>s.addEventListener('scroll',moreCheck,{passive:true}));new ResizeObserver(moreCheck).observe($('#app'));setInterval(moreCheck,700);
 $('#more').onclick=()=>{const s=SC[cur];s.scrollBy({top:s.clientHeight*.7,behavior:RM?'auto':'smooth'})};
+/* 한 화면 맞춤: 장면 내용이 넘치면 그만큼 살짝 줄여서 한 화면에 들어오게 한다 */
+let fitBusy=false;const FLOOR=()=>innerWidth<=760?.8:.72;
+function fitScene(){if(fitBusy)return;const sc=SC[cur];if(!sc)return;const inn=sc.querySelector('.in');if(!inn)return;fitBusy=true;
+ inn.style.zoom='';let z=1;const A=sc.clientHeight;
+ for(let k=0;k<3;k++){const need=sc.scrollHeight;if(need<=A+1)break;z=Math.max(FLOOR(),z*A/need);inn.style.zoom=z;}
+ sc.dataset.z=z.toFixed(2);requestAnimationFrame(()=>{fitBusy=false;moreCheck&&moreCheck()})}
+const fitRO=new ResizeObserver(()=>fitScene());SC.forEach(s=>{fitRO.observe(s);const inn=s.querySelector('.in');if(inn)[...inn.children].forEach(c=>fitRO.observe(c))});
+const fitMO=new MutationObserver(()=>requestAnimationFrame(fitScene));SC.forEach(s=>fitMO.observe(s,{subtree:true,attributes:true,attributeFilter:['hidden','open'],childList:true}));
+addEventListener('resize',fitScene);
 window.goScene=go;
 show(0);
 }
