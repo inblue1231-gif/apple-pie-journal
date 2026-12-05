@@ -385,6 +385,9 @@ input[type=range]{width:100%;height:44px;accent-color:var(--blue);cursor:pointer
 .ev-close{font-size:18px}.ev-voice-label,.ev-fact-label,.ev-source{font-size:18px}.ev-text{font-size:18px}
 @media (max-width:760px),(max-aspect-ratio:4/5){.ev-close{font-size:17px}.ev-voice-label,.ev-fact-label,.ev-source{font-size:15px}.ev-text{font-size:16px}.ev-top{font-size:16px}}
 @media (max-width:760px),(max-aspect-ratio:4/5){#movement7 .trend7{font-size:17px;gap:4px 10px}#movement7 .map{max-height:31svh}#movement7 .leg{row-gap:2px}}
+.ev-art{background:#fffefa;border:2.5px dashed #c9bba5;gap:clamp(8px,2vw,22px);padding:4px 14px}.ev-art svg.dd{height:100%;width:auto;flex:none;max-width:52%}.ev-mark{font-size:clamp(18px,2.2vw,28px);color:var(--br);line-height:1.25;text-align:left;text-wrap:balance;word-break:keep-all}
+@media (max-width:760px),(max-aspect-ratio:4/5){.ev-mark{font-size:17px}.ev-art{padding:2px 10px}}
+@media (min-width:761px) and (min-aspect-ratio:4/5){.ev-art{height:clamp(96px,15svh,150px)}}
 </style></head><body>
 <div id="app">
   <div id="back"></div><div id="veil"></div>
@@ -692,11 +695,53 @@ const EVIDENCE_VOICES={
  병:['잎과 가지가 검게 말랐어.','확산을 막아야 했지.','폐원한 면적을 확인했어.'],
  도시:['대구에 사과밭이 많았어.','도시가 커지며 밭도 바뀌었지.','이유가 하나였을까?']
 };
-function evidenceArt(w,p){if(p.art){const tree=(x,dark)=>`<path d="M${x} 80v24" stroke="#906335" stroke-width="8"/><circle cx="${x}" cy="62" r="25" fill="${dark?'#50493d':'#9bd16e'}" stroke="#6b2f1f" stroke-width="3"/>${dark?`<path d="M${x-10} 45l18 30m4-30l-20 31" stroke="#fff4df" stroke-width="3"/>`:''}`;
- if(p.art==='sick')return `<svg viewBox="0 0 300 120" aria-hidden="true"><path d="M12 106h276" stroke="#ad8759" stroke-width="5"/>${tree(60,false)}${tree(150,true)}${tree(240,false)}</svg>`;
- if(p.art==='clear')return `<svg viewBox="0 0 300 120" aria-hidden="true"><path d="M12 104h276" stroke="#ad8759" stroke-width="5"/>${tree(58,false)}<path d="M130 86h42m-21 0v18" stroke="#906335" stroke-width="8"/><path d="M122 35l55 55m0-55l-55 55" stroke="#ec644a" stroke-width="7" stroke-linecap="round"/>${tree(242,false)}</svg>`;
- return `<svg viewBox="0 0 300 120" aria-hidden="true"><rect x="24" y="16" width="252" height="88" rx="12" fill="#f9edc6" stroke="#af865a" stroke-width="3" stroke-dasharray="8 5"/><text x="150" y="70" text-anchor="middle" fill="#ec644a" font-family="Pop" font-size="38">358ha</text><text x="150" y="91" text-anchor="middle" fill="#6b2f1f" font-family="Pop" font-size="17">충주 · 2018~2024년</text></svg>`}
- return `<span class="ev-icon" style="--tint:${TINT[w.k]}">${icon(w.k,66)}</span><strong class="pop" style="margin-left:18px;font-size:clamp(18px,4vw,28px)">${p.mark}</strong>`}
+/* 취재 기록 낙서 그림 */
+const DD=(()=>{const K='#2a2420',G='#b8b2aa',SW=5;
+const st=(w=SW,c=K)=>`fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"`;
+const wf=`fill="#fff" stroke="${K}" stroke-width="${SW}" stroke-linecap="round" stroke-linejoin="round"`;
+const g=(x,y,s,inner)=>`<g transform="translate(${x} ${y}) scale(${s})">${inner}</g>`;
+const body=`<path d="M0-22C-8-33-33-31-33-4C-33 22-15 32 0 30C15 32 33 22 33-4C33-31 8-33 0-22Z" ${wf}/><path d="M0-23Q1-32 6-38" ${st(4.5)}/><path d="M5-31Q16-42 25-34Q15-25 5-31Z" ${wf} stroke-width="4"/>`;
+const F={
+ happy:`<path d="M-17-4q5-8 10 0M7-4q5-8 10 0" ${st(4.5)}/><path d="M-10 9q5 7 10 0q5 7 10 0" ${st(4.5)}/>`,
+ hot:`<circle cx="-11" cy="-4" r="4" fill="${K}"/><circle cx="11" cy="-4" r="4" fill="${K}"/><path d="M-10 11q5-4 10 0q5 4 10 0" ${st(4.5)}/>`,
+ sad:`<circle cx="-11" cy="-4" r="4" fill="${K}"/><circle cx="11" cy="-4" r="4" fill="${K}"/><path d="M-8 15q8-9 16 0" ${st(4.5)}/>`,
+ hmm:`<circle cx="-11" cy="-4" r="4" fill="${K}"/><circle cx="11" cy="-4" r="4" fill="${K}"/><path d="M-7 12h14" ${st(4.5)}/>`,
+ tired:`<path d="M-17-3h10M7-3h10" ${st(4.5)}/><ellipse cx="0" cy="12" rx="4" ry="5" ${st(4)}/>`};
+const apple=(x,y,s,face)=>g(x,y,s,body+F[face]);
+const drops=pts=>pts.map(([x,y])=>`<path d="M${x-2.5} ${y}q2.5 7 5 0" ${st(2.6)}/>`).join('');
+const heat=xs=>xs.map(([x,y,h])=>`<path d="M${x} ${y}q-5 ${-h/4} 0 ${-h/2}t0 ${-h/2}" ${st(3,G)}/>`).join('');
+const star=(x,y,r)=>{let d='';for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,rr=i%2?r*.52:r;d+=(i?'L':'M')+(x+rr*Math.cos(a)).toFixed(1)+' '+(y+rr*Math.sin(a)).toFixed(1)}return `<path d="${d}Z" fill="#fff" stroke="${K}" stroke-width="3.5" stroke-linejoin="round"/>`};
+const tree=(x,y,s,dark)=>g(x,y,s,`<path d="M-6 38L-4 6M6 38L4 6" ${st()}/><path d="M-10 40h20" ${st()}/><path d="M-6 8C-30 12-34-12-20-18C-22-36 2-40 8-28C26-34 36-10 22-2C26 10 6 14-6 8Z" ${dark?`fill="${K}" stroke="${K}" stroke-width="${SW}" stroke-linejoin="round"`:wf}/>${dark?'':`<circle cx="-8" cy="-10" r="4" ${st(3.5)}/><circle cx="10" cy="-16" r="4" ${st(3.5)}/>`}`);
+const arrow=(x1,y1,x2,y2,c=K,w=SW)=>{const a=Math.atan2(y2-y1,x2-x1),h=11;return `<path d="M${x1} ${y1}L${x2} ${y2}M${(x2-h*Math.cos(a-.5)).toFixed(1)} ${(y2-h*Math.sin(a-.5)).toFixed(1)}L${x2} ${y2}L${(x2-h*Math.cos(a+.5)).toFixed(1)} ${(y2-h*Math.sin(a+.5)).toFixed(1)}" ${st(w,c)}/>`};
+const coin=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}" ${wf}/><circle cx="${x}" cy="${y}" r="${r*.62}" ${st(3)}/>`;
+const q=(x,y,s)=>g(x,y,s,`<path d="M-7-8q0-10 8-10t8 9q0 6-8 9v6" ${st(4.5)}/><circle cx="1" cy="15" r="3" fill="${K}"/>`);
+const field=(x,y,w,h)=>`<path d="M${x} ${y}h${w}v${h}h${-w}Z" ${wf}/><path d="M${x+8} ${y+h*.35}h${w-16}M${x+8} ${y+h*.68}h${w-16}" ${st(3,G)}/>`;
+const P={
+ 날씨:[
+  ()=>heat([[48,40,22],[60,32,26],[100,32,26],[112,40,22],[38,70,18],[122,70,18]])+apple(80,66,1,'hot')+drops([[63,46],[97,46],[54,72],[106,72],[80,90]]),
+  ()=>star(22,52,14)+star(46,22,14)+star(80,12,13)+star(114,22,14)+star(138,52,14)+apple(80,76,.92,'happy'),
+  ()=>`<path d="M14 26h132" ${st(5,'#3f7bd6')}/>${arrow(140,64,140,34,'#3f7bd6',4)}<path d="M14 64h132" ${st(3,G)} stroke-dasharray="6 7"/>`+apple(70,84,.62,'hmm')+arrow(108,72,108,96,K,4)+q(130,88,.9)],
+ 사과값:[
+  ()=>coin(40,46,20)+coin(56,70,20)+arrow(86,34,104,92)+apple(132,70,.72,'sad'),
+  ()=>apple(36,64,.78,'hmm')+arrow(66,64,92,64)+g(126,62,1,`<path d="M-12-14C-2-18 14-12 14 4C14 18 4 30-12 36C-4 26-2 14-6 2C-8-6-14-8-12-14Z" fill="#ec644a" stroke="${K}" stroke-width="${SW}" stroke-linejoin="round"/><path d="M-16-12q8-10 20-4q-4 6-12 6" fill="#fff" ${st(4.5).replace('fill="none" ','')}/><path d="M-4-16q2-10 10-14" ${st(4.5)}/>`),
+  ()=>g(42,62,1,`<path d="M-26-20h34l18 20l-18 20h-34Z" ${wf}/><circle cx="10" cy="0" r="4" ${st(3.5)}/><path d="M-18-6h16M-18 6h10" ${st(3.5)}/>`)+`<path d="M80 54h16M80 66h16M98 46L78 74" ${st(4.5)}/>`+g(124,66,1,`<path d="M-18-6C-24 20 24 20 18-6C14-14-14-14-18-6Z" ${wf}/><path d="M-10-14L-14-26h28L10-14" ${wf}/>`)+drops([[136,40]])],
+ 일손:[
+  ()=>tree(46,56,.95,false)+`<path d="M88 96V46" ${st()}/><path d="M70 34h36v24H70Z" ${wf}/><path d="M80 40l16 12M96 40L80 52" ${st(4,'#ec644a')}/>`+apple(130,74,.62,'tired')+`<path d="M140 38h9l-9 9h9M151 24h7l-7 7h7" ${st(3,G)}/>`,
+  ()=>field(22,30,76,58)+`<path d="M30 38l60 42M90 38l-60 42" ${st(5,'#ec644a')}/>`+arrow(124,26,124,88)+`<path d="M110 100h28" ${st(3,G)}/>`,
+  ()=>g(66,56,1,`<circle cx="-6" cy="-6" r="24" ${wf}/><path d="M11 11l20 20" ${st(8)}/>`)+q(60,52,.9)+`<path d="M116 30h28M116 52h28M116 74h18" ${st(3.5,G)}/>`],
+ 병:[
+  ()=>heat([[70,26,20],[86,20,22],[102,26,20]])+tree(86,62,1,true)+apple(34,78,.55,'sad')+apple(138,78,.55,'sad'),
+  ()=>tree(60,60,.95,false)+`<path d="M34 24l52 64M86 24l-52 64" ${st(6,'#ec644a')}/>`+g(124,60,1,`<path d="M0-34v44" ${st()}/><path d="M-8-38h16" ${st()}/><path d="M-12 10h24l-4 22q-8 6-16 0Z" ${wf}/>`),
+  ()=>field(18,28,124,66)+`<path d="M34 46l14 16M48 46L34 62M74 46l14 16M88 46L74 62M114 46l14 16M128 46l-14 16" ${st(4)}/>`],
+ 도시:[
+  ()=>star(22,52,14)+star(46,22,14)+star(80,12,13)+star(114,22,14)+star(138,52,14)+apple(80,76,.92,'happy'),
+  ()=>tree(36,66,.7,false)+arrow(62,70,84,70)+`<path d="M92 96V40h26v56M118 96V22h30v74M86 96h66" ${wf}/><path d="M100 50h10M100 64h10M100 78h10M126 34h14M126 50h14M126 66h14M126 80h14" ${st(3.5)}/>`,
+  ()=>apple(80,78,.7,'hmm')+`<path d="M16 16h52v30h-30l-10 10v-10h-12Z" ${wf}/><path d="M92 16h52v30h-12v10l-10-10h-30Z" ${wf}/>`+q(42,32,.62)+`<path d="M118 22v12" ${st(4.5)}/><circle cx="118" cy="40" r="2.8" fill="${K}"/>`]};
+const MARK={병:['잎·가지가 검게 마름','감염 나무 제거','충주 358ha']};
+function svg(k,i){const f=P[k]&&P[k][i];if(!f)return '';
+ return `<svg class="dd" viewBox="0 0 160 110" aria-hidden="true"><defs><filter id="ddw" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="3.2"/></filter></defs><g filter="url(#ddw)">${f()}</g></svg>`}
+return {svg,mark:(k,i,m)=>m||(MARK[k]&&MARK[k][i])||''}})();
+function evidenceArt(w,p){const i=EVIDENCE[w.k].indexOf(p);return DD.svg(w.k,i)+`<strong class="pop ev-mark">${DD.mark(w.k,i,p.mark)}</strong>`}
 let evWitness=null,evPage=0,evSaved=false;
 function renderEvidence(){const w=WIT[evWitness],pages=EVIDENCE[w.k],p=pages[evPage];$('#evidence').dataset.topic=w.k;$('#evName').textContent=`취재 기록 · ${w.label||w.k}  ${evPage+1}/${pages.length}`;$('#evQuote').textContent='“'+EVIDENCE_VOICES[w.k][evPage]+'”';
  $('#evSteps').innerHTML=pages.map((_,j)=>`<i class="${j<=evPage?'on':''}"></i>`).join('');$('#evArt').innerHTML=evidenceArt(w,p);$('#evArt').setAttribute('aria-label',p.mark||p.title);
