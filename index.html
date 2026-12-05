@@ -342,7 +342,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--blue);cursor:pointer
  #burstT{font-size:clamp(24px,7vw,34px);-webkit-text-stroke:6px #fff}
  #s5.sc{bottom:calc(var(--bar) + var(--boxh) + 8px)}#s5 .field{--wh:clamp(72px,min(10svh,21vw),112px)}#s5 .wd img{animation:none}#s5 .slot{display:none}.field-instruction{top:65px;font-size:15px}
  .news{border-width:12px;padding:3px 9px 8px}.news .mast{flex-wrap:nowrap}.news .mast span{font-size:23px}.news .mast small{font-size:11px}.news .hl{font-size:26px}.news .ncols{gap:6px}.news .nmap .map{width:min(48vw,190px);max-height:32svh}.news .ntext{border:0;padding:0;text-align:center;font-size:16px}.news .ncap{font-size:12px}.news .timeline{margin:7px 0}.news #replay{font-size:15px;min-height:42px}
- #evidence{max-height:calc(100svh - 24px)}#evidence .evidence-sheet{padding:14px 16px}.ev-top{font-size:16px}.ev-quote{font-size:clamp(24px,6vw,31px)}.ev-art{height:80px}#evidence h3{font-size:19px}.ev-text{font-size:16px}.ev-voice-label,.ev-fact-label,.ev-source{font-size:12px}
+ #evidence{max-height:calc(100svh - 24px)}#evidence .evidence-sheet{padding:14px 16px}.ev-top{font-size:16px}.ev-quote{font-size:clamp(24px,6vw,31px)}.ev-art{height:80px}#evidence h3{font-size:19px}.ev-text{font-size:16px}.ev-voice-label,.ev-fact-label,.ev-source{font-size:13px}
  #s7.sc,#s8.sc{bottom:calc(var(--bar) + var(--boxh) + 8px)}#s7 .in,#s8 .in{gap:10px}#s7 h2,#s8 h2{font-size:clamp(22px,6vw,29px)}#movement7 .map{width:min(58vw,240px);max-height:35svh}#movement7 .leg{font-size:12px;gap:6px}#share7 .br{font-size:15px;grid-template-columns:5em 1fr}#share7 .br .v{font-size:14px}#share7 .br .tk{height:29px}#share7 .fieldnote{font-size:16px}#s7 .btn,#s8 .btn{font-size:19px;min-height:48px}
  .trend7{font-size:clamp(14px,3.6vw,18px);gap:6px}.movement-result{font-size:16px}
  .trajectory7{padding:3px 9px}.trajectory7 .cap{font-size:14px}.trajectory7 svg{height:53px}.trajectory7 .ends{font-size:12px}
@@ -438,7 +438,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--blue);cursor:pointer
   </div></section>
 
   <!-- 5 증인: 돌아다니는 사과를 눌러 단서 모으기 -->
-  <section class="sc wide" id="s5"><div class="field" id="field"><div class="tray" id="tray" aria-label="모은 단서"></div><p class="field-instruction">사과를 눌러 증언을 모으세요</p><div class="wcard" id="wcard"></div></div></section>
+  <section class="sc wide" id="s5"><div class="field" id="field"><div class="tray" id="tray" aria-label="모은 단서"></div><p class="field-instruction">사과를 눌러 취재 기록을 읽으세요</p><div class="wcard" id="wcard"></div></div></section>
 
   <!-- 8 강원 V -->
   <section class="sc" id="s8"><div class="in">
@@ -492,11 +492,11 @@ input[type=range]{width:100%;height:44px;accent-color:var(--blue);cursor:pointer
  <p>대화창을 눌러 진행하세요. 지도와 연도 막대, 사과도 직접 눌러 볼 수 있습니다.</p></div></dialog>
 <dialog id="note"><div class="dlg"><button class="x" data-close>닫기</button><h3>탐험 수첩</h3><ul class="facts" id="facts"></ul></div></dialog>
 <dialog id="evidence" aria-labelledby="evTitle"><div class="evidence-sheet">
- <div class="ev-top"><span id="evName">증인 카드</span><button class="ev-close" id="evClose" type="button" aria-label="증언 닫기">닫기</button></div>
- <div class="ev-steps" id="evSteps" aria-label="증언 진행"></div>
+ <div class="ev-top"><span id="evName">취재 기록</span><button class="ev-close" id="evClose" type="button" aria-label="취재 기록 닫기">닫기</button></div>
+ <div class="ev-steps" id="evSteps" aria-label="기록 진행"></div>
  <div class="ev-voice-label">사과의 말</div><blockquote class="ev-quote" id="evQuote"></blockquote>
  <div class="ev-art" id="evArt" role="img"></div>
- <div class="ev-fact-label">자료로 확인한 사실</div>
+ <div class="ev-fact-label">취재 기록 · 자료와 해석</div>
  <h3 id="evTitle"></h3><p class="ev-text" id="evText"></p><div class="ev-boundary" id="evBoundary" hidden></div><small class="ev-source src" id="evSource"></small>
  <div class="ev-actions"><button id="evPrev" type="button">◀ 이전</button><button id="evNext" type="button">다음 장 ▶</button></div>
 </div></dialog>
@@ -512,7 +512,7 @@ const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const LL=(lat,lon)=>[5+(lon-124.7)/0.01294,108+(37.5-lat)/0.0107];
 const BR='#6b2f1f',RED='#ec644a',BLUE='#3f7fd6';
  const SRC={maeil99:['매일신문, 1999','https://www.imaeil.com/page/view/1999012514404066724'],dailian:['데일리안, 2025','https://www.dailian.co.kr/news/view/1494320/'],
- dailian23:['데일리안, 2023','https://www.dailian.co.kr/news/view/1221266/'],mbc:['대구MBC, 2024','https://dgmbc.com/NewsArticle/616883'],fn:['파이낸셜뉴스, 2026','https://www.fnnews.com/news/202611031821211032'],maeil18:['매일신문, 2018','https://www.imaeil.com/page/view/2018102619262995238'],rda23:['농촌진흥청, 2023','https://rda.go.kr/board/board.do?boardId=farmprmninfo&dataNo=100000790196&mode=updateCnt&prgId=day_farmprmninfoEntry'],rda25:['농촌진흥청, 2025','https://rda.go.kr/board/board.do?boardId=truelike&dataNo=100000803516&mode=updateCnt&prgId=spe_truelike'],rdaTech:['농촌진흥청, 과수화상병 안내','https://www.rda.go.kr/middlePopOpenPopNongsaroDBView.do?no=1384&sj=']};
+ dailian23:['데일리안, 2023','https://www.dailian.co.kr/news/view/1221266/'],mbc:['대구MBC, 2024','https://dgmbc.com/NewsArticle/616883'],fn:['파이낸셜뉴스, 2026','https://www.fnnews.com/news/202611031821211032'],maeil18:['매일신문, 2018','https://www.imaeil.com/page/view/2018102619262995238'],rda23:['농촌진흥청, 2023','https://rda.go.kr/board/board.do?boardId=farmprmninfo&dataNo=100000790196&mode=updateCnt&prgId=day_farmprmninfoEntry'],rda25:['농촌진흥청, 2025','https://rda.go.kr/board/board.do?boardId=truelike&dataNo=100000803516&mode=updateCnt&prgId=spe_truelike'],rdaTech:['농촌진흥청, 과수화상병 안내','https://www.rda.go.kr/middlePopOpenPopNongsaroDBView.do?no=1384&sj='],rda24:['농촌진흥청, 2024','https://rda.go.kr/board/boardfarminfo.do?CONTENT1=&dataNo=100000795830&mode=view&prgId=day_farmprmninfoEntry'],kostat23:['통계청, 2023','https://kostat.go.kr/boardDownload.es?bid=229&list_no=426050&seq=5#page=9'],krei24:['한국농촌경제연구원, 2024','https://agevent.krei.re.kr/upload/event/pdf/2024/time3/14chaper_report.pdf#page=8'],mafra24:['농림축산식품부, 2024','https://www.mafra.go.kr/bbs/home/793/578849/download.do#page=3'],rdaClimate:['농촌진흥청, 재배적지','https://weather.rda.go.kr/ftrMap.do']};
 const lk=k=>`<a href="${SRC[k][1]}" target="_blank" rel="noopener">${SRC[k][0]}</a>`;
 const IC={
  '날씨':`<circle r="10" fill="#ffd23f" stroke="${BR}" stroke-width="3"/>`+[...Array(8)].map((_,i)=>{const a=i*Math.PI/4;return `<line x1="${14*Math.cos(a)}" y1="${14*Math.sin(a)}" x2="${19*Math.cos(a)}" y2="${19*Math.sin(a)}" stroke="${BR}" stroke-width="3" stroke-linecap="round"/>`}).join(''),
@@ -660,22 +660,34 @@ function enter5(){const f=$('#field');f.classList.remove('talk');f.querySelector
   if(n===5)ask([['강원 사례 보러 가기','r',()=>go(7)]],['chef3','단서는 다 모았어. 강원에서는 어떻게 달라졌을까?']);
  else{box.hidden=true;measure();light(null)}}
 const EVIDENCE={
- 날씨:[{title:'사과밭은 더워졌어요',text:'재배지의 한 해 평균 기온은 11.7℃에서 13.2℃로 올랐습니다.',mark:'11.7℃ → 13.2℃',source:'KOSIS·ERA5 직접 계산'}],
- 사과값:[{title:'사과 대신 다른 작물을 심기도 했어요',text:'1999년 영주의 일부 사과밭이 고추밭과 담배밭으로 바뀌었습니다.',mark:'영주 · 작물 전환',source:lk('maeil99')}],
- 일손:[{title:'돌볼 사람이 줄면 밭을 닫습니다',text:'통계청은 2023년 면적 감소 이유로 고령화에 따른 오래된 과수원의 폐원을 꼽았습니다.',mark:'2023년 · 노후 과원 폐원',source:lk('dailian')}],
+ 날씨:[
+  {title:'사과밭이 있는 곳부터 따뜻해졌다',text:'사과밭 면적으로 가중한 지역의 한 해 평균기온은 옛날 11.7℃에서 최근 13.2℃로 올랐다. 지금의 사과는 예전보다 따뜻한 곳에서 자라고 있다.',mark:'11.7℃ → 13.2℃',source:'KOSIS 사과 재배면적 · ERA5 기온 직접 계산'},
+  {title:'북쪽에서 재배할 가능성도 커졌다',text:'사과는 비교적 서늘한 기후에서 재배하는 과수다. 기온 변화는 강원 같은 북쪽 지역에 새로운 선택지를 열 수 있다. 실제 재배에는 날씨뿐 아니라 땅과 사람의 결정도 필요하다.',mark:'북쪽의 재배 가능성',source:lk('rdaClimate')},
+  {title:'하지만 사과밭의 중심은 따라가지 않았다',text:'11.7℃ 기준선은 북쪽으로 158km 올라갔다. 같은 기간 사과밭 면적의 중심은 21km 남쪽으로 갔다. 기온 변화는 확인되지만, 전국 사과밭의 움직임을 그것만으로 설명할 수는 없다.',mark:'기온선 ↑158km · 밭 중심 ↓21km',source:'KOSIS·ERA5 시도별 자료 직접 계산'}],
+ 사과값:[
+  {title:'수익이 줄자 사과밭도 줄었다',text:'한국농촌경제연구원은 수익성 하락과 함께 사과 재배면적이 1990년대 평균 4만 6천ha에서 2000년대 2만 8천ha로 감소했다고 정리했다. 면적은 이후 다시 늘었다.',mark:'1990년대 4.6만 → 2000년대 2.8만ha',source:lk('krei24')},
+  {title:'영주에선 다른 작물을 택했다',text:'1999년 영주의 일부 사과밭은 고추밭과 담배밭으로 바뀌었다. 밭이 같은 자리에 있어도 농부가 사과 대신 다른 작물을 심으면 사과 지도의 면적은 줄어든다.',mark:'영주 · 작물 전환',source:lk('maeil99')},
+  {title:'사과값과 농가 수익은 같은 숫자가 아니다',text:'판매가격이 높아져도 농사에 드는 비용이 더 크면 수익은 줄 수 있다. 이 기록이 보여주는 것은 수익성 하락과 지역의 작물 전환 사례다. 모든 지역의 전환 이유를 뜻하지는 않는다.',mark:'판매가격 ≠ 남는 돈',source:lk('krei24')+' · '+lk('maeil99')}],
+ 일손:[
+  {title:'나무가 남아 있어도 밭은 닫힐 수 있다',text:'사과나무는 해마다 관리해야 한다. 농부가 나이 들고 오래된 과원을 계속 돌보기 어려워지면, 새 과원을 여는 대신 기존 밭을 폐원하는 선택이 생긴다.',mark:'노후 과원의 폐원',source:lk('kostat23')},
+  {title:'2023년 면적 감소에도 이 이유가 적혔다',text:'통계청은 2023년 전국 사과 재배면적이 전년보다 692ha 줄었다고 발표하며, 농촌 고령화에 따른 노후 과수 폐원 등을 원인으로 들었다.',mark:'2023년 전년 대비 −692ha',source:lk('kostat23')},
+  {title:'이 수치는 52년 전체의 설명은 아니다',text:'통계청의 설명은 2023년 감소를 해석하는 근거다. 1975년부터 어느 지역에서 몇 ha가 고령화 때문에 사라졌는지는 이 자료만으로 계산할 수 없다.',mark:'확인한 범위 · 2023년',source:lk('kostat23')}],
  병:[
-  {title:'잎과 가지가 검게 변합니다',text:'과수화상병은 사과나무에 퍼질 수 있습니다.',art:'sick',source:lk('rdaTech')},
-  {title:'확산을 막으려고 나무를 매몰합니다',text:'감염이 확인되면 피해에 따라 과원 일부 또는 전체를 폐원합니다.',art:'clear',source:lk('rdaTech')+' · '+lk('rda25')},
-  {title:'충주에서 358ha가 폐원됐습니다',text:'2018~2024년 충주에서 과수화상병으로 폐원한 면적입니다.',art:'area',source:lk('rda25')}],
- 도시:[{title:'대구 사과밭 자리에도 도시가 커졌어요',text:'1960년대 초 대구는 전국 사과밭의 83%를 차지했습니다. 도시화와 기후의 상대적 영향에는 전문가 의견이 갈립니다.',mark:'대구 · 1960년대 초 83%',source:lk('maeil18')}]
+  {title:'나무가 불에 탄 듯 검게 마른다',text:'과수화상병은 사과와 배 등에 발생하는 세균병이다. 감염되면 꽃·잎·가지 등이 갈색이나 검은색으로 변해 마른다. 한 과원의 병은 주변 과원의 방제 문제로도 이어진다.',art:'sick',source:lk('rda24')},
+  {title:'확산을 막으려 감염 나무를 제거한다',text:'발생이 확인되면 나무를 제거하고, 피해 정도와 현장 판단에 따라 과원 일부 또는 전체를 폐원할 수 있다. 병이 났다고 언제나 과수원 전체를 없애는 것은 아니다.',art:'clear',source:lk('rda24')},
+  {title:'충주에서 실제로 358ha가 폐원됐다',text:'농촌진흥청에 따르면 2018~2024년 충주의 과수화상병 폐원 면적은 358ha다. 충주 재배면적이 2018~2025년 943ha 줄었지만, 그 감소분 전부가 화상병 때문은 아니다.',art:'area',source:lk('rda25')}],
+ 도시:[
+  {title:'대구는 한때 사과의 중심이었다',text:'1960년대 초 대구 사과밭은 9,523ha로 전국의 83%였다. 도시가 커지면서 밭의 자리는 재배 외의 쓰임과 경쟁하게 됐다.',mark:'대구 · 9,523ha · 83%',source:lk('maeil18')},
+  {title:'도시화는 전국 면적 변화의 한 이유다',text:'농림축산식품부는 1993년 이후 약 10년 동안 사과 재배면적이 줄어든 배경으로 도시화와 재배 품목 다변화 등을 들었다. 땅의 쓰임이 바뀌면 사과밭도 지도에서 사라진다.',mark:'1993년 이후 감소기',source:lk('mafra24')},
+  {title:'대구의 변화에는 해석이 갈린다',text:'대구 사과가 줄어든 데 기후 변화가 얼마나 컸는지, 도시 성장과 다른 지역으로 퍼진 재배기술이 얼마나 컸는지 전문가 의견은 다르다. 도시화만의 기여분도 따로 집계되지 않았다.',mark:'원인별 비중은 미확인',source:lk('maeil18')}]
 };
-const EVIDENCE_SCOPE={날씨:'기온이 올랐다는 사실은 확인했어요. 이것만으로 모든 밭의 이동 이유를 알 수는 없어요.',사과값:'영주의 작물 전환 사례예요. 전국에서 수익성이 끼친 영향을 잰 값은 아니에요.',일손:'2023년 폐원 이유에 대한 설명이에요. 52년 변화의 원인별 비중은 아직 몰라요.',병:'충주에서 확인한 폐원 면적이에요. 전국의 사과밭 감소 전체가 병 때문은 아니에요.',도시:'대구의 변화에 관한 사례와 전문가 의견이에요. 도시화의 몫은 따로 계산되지 않았어요.'};
+const EVIDENCE_SCOPE={날씨:'시도별 연평균 기온과 재배면적의 비교다. 개별 과수원의 재배 적합성을 판정한 결과는 아니다.',사과값:'전국의 시기별 경향과 영주 사례를 연결했다. 가격만으로 농가 수익을 계산하지 않았다.',일손:'통계청이 꼽은 2023년 감소 이유다. 52년 전체 감소 중 고령화의 몫은 알 수 없다.',병:'358ha는 충주의 과수화상병 폐원 면적이다. 충주 재배면적 감소 전체나 전국 감소를 뜻하지 않는다.',도시:'대구 사례와 전국 감소기의 설명이다. 도시화·기후·재배기술의 상대적 비중은 확인되지 않았다.'};
 const EVIDENCE_VOICES={
- 날씨:['내가 따뜻해지자 북쪽에도 길이 열렸어.'],
- 사과값:['남는 돈이 달라지면 작물도 바뀌어.'],
- 일손:['돌볼 사람이 줄면 오래된 밭은 문을 닫아.'],
- 병:['잎과 가지가 검게 변했어.','더 번지기 전에 나무를 뽑아 묻었어.','빈 밭은 숫자로도 남았어.'],
- 도시:['내가 있던 자리까지 도시가 커졌어.']
+ 날씨:['밭이 있는 곳도 따뜻해졌어.','북쪽에 길이 열렸지.','그런데 밭은 따라갔을까?'],
+ 사과값:['사과로 남는 돈이 줄었어.','다른 작물을 심기도 했지.','값과 수익은 달라.'],
+ 일손:['오래된 밭을 돌보기 어려워.','닫힌 과원이 숫자로 남았어.','어디까지 알 수 있을까?'],
+ 병:['잎과 가지가 검게 말랐어.','확산을 막아야 했지.','폐원한 면적을 확인했어.'],
+ 도시:['대구에 사과밭이 많았어.','도시가 커지며 밭도 바뀌었지.','이유가 하나였을까?']
 };
 function evidenceArt(w,p){if(p.art){const tree=(x,dark)=>`<path d="M${x} 80v24" stroke="#906335" stroke-width="8"/><circle cx="${x}" cy="62" r="25" fill="${dark?'#50493d':'#9bd16e'}" stroke="#6b2f1f" stroke-width="3"/>${dark?`<path d="M${x-10} 45l18 30m4-30l-20 31" stroke="#fff4df" stroke-width="3"/>`:''}`;
  if(p.art==='sick')return `<svg viewBox="0 0 300 120" aria-hidden="true"><path d="M12 106h276" stroke="#ad8759" stroke-width="5"/>${tree(60,false)}${tree(150,true)}${tree(240,false)}</svg>`;
@@ -683,7 +695,7 @@ function evidenceArt(w,p){if(p.art){const tree=(x,dark)=>`<path d="M${x} 80v24" 
  return `<svg viewBox="0 0 300 120" aria-hidden="true"><rect x="24" y="16" width="252" height="88" rx="12" fill="#f9edc6" stroke="#af865a" stroke-width="3" stroke-dasharray="8 5"/><text x="150" y="70" text-anchor="middle" fill="#ec644a" font-family="Pop" font-size="38">358ha</text><text x="150" y="91" text-anchor="middle" fill="#6b2f1f" font-family="Pop" font-size="17">충주 · 2018~2024년</text></svg>`}
  return `<span class="ev-icon" style="--tint:${TINT[w.k]}">${icon(w.k,66)}</span><strong class="pop" style="margin-left:18px;font-size:clamp(18px,4vw,28px)">${p.mark}</strong>`}
 let evWitness=null,evPage=0,evSaved=false;
-function renderEvidence(){const w=WIT[evWitness],pages=EVIDENCE[w.k],p=pages[evPage];$('#evidence').dataset.topic=w.k;$('#evName').textContent=`증인 · ${w.label||w.k}  ${evPage+1}/${pages.length}`;$('#evQuote').textContent='“'+EVIDENCE_VOICES[w.k][evPage]+'”';
+function renderEvidence(){const w=WIT[evWitness],pages=EVIDENCE[w.k],p=pages[evPage];$('#evidence').dataset.topic=w.k;$('#evName').textContent=`취재 기록 · ${w.label||w.k}  ${evPage+1}/${pages.length}`;$('#evQuote').textContent='“'+EVIDENCE_VOICES[w.k][evPage]+'”';
  $('#evSteps').innerHTML=pages.map((_,j)=>`<i class="${j<=evPage?'on':''}"></i>`).join('');$('#evArt').innerHTML=evidenceArt(w,p);$('#evArt').setAttribute('aria-label',p.mark||p.title);
  $('#evTitle').textContent=p.title;$('#evText').textContent=p.text;const last=evPage===pages.length-1;$('#evBoundary').hidden=!last;$('#evBoundary').innerHTML=last?'<b>이 단서가 말해 주는 범위</b>'+EVIDENCE_SCOPE[w.k]:'';$('#evSource').innerHTML=p.source;$('#evPrev').disabled=evPage===0;$('#evNext').textContent=last?'수첩에 단서 넣기 ✓':'다음 장 ▶';$('#evidence').scrollTop=0}
 function meet(i){if(talking)return;evWitness=i;evPage=0;evSaved=false;talking=true;$('#field').classList.add('talk');W5.forEach(x=>x.el.classList.toggle('me',x.i===i));box.hidden=true;measure();renderEvidence();$('#evidence').showModal()}
