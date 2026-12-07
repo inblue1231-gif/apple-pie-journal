@@ -414,6 +414,19 @@ input[type=range]{width:100%;height:44px;accent-color:var(--blue);cursor:pointer
 .banner em{font-style:normal;color:#ffe45c;font-size:1.18em;padding:0 .05em}
 @media (max-width:760px),(max-aspect-ratio:4/5){.fixp{font-size:clamp(16px,5cqi,21px);padding:22px 20px;transform:none}.fxc{font-size:17px;min-height:44px;padding:3px 12px 3px 6px}.five .fc{min-width:64px;padding:8px 8px 6px}.five .fc b{font-size:16px}}
 #s10.sc.fixing{bottom:calc(var(--bar) + var(--boxh) + 8px);left:calc(var(--chw) + 3vw);right:calc(var(--chw) + 3vw)}
+
+/* 1막: 편지 위로 농장주가 떠오르는 회상 */
+#s2 .paper .ptxt{position:relative;z-index:1}
+.ghost{position:absolute;z-index:0;right:-19%;bottom:-3%;height:64%;aspect-ratio:347/480;pointer-events:none;opacity:0}
+@media (max-width:760px),(max-aspect-ratio:4/5){.ghost{right:-3%;bottom:1%;height:46%}}
+.ghost::before{content:"";position:absolute;inset:-14% -24%;background:radial-gradient(closest-side,rgba(255,255,255,.85),rgba(255,255,255,.4) 55%,rgba(255,255,255,0) 100%)}
+.ghost img{position:relative;width:100%;height:100%;object-fit:contain;filter:sepia(.35) saturate(.85) drop-shadow(0 0 10px #fff);-webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,.35),#000 45%);mask-image:linear-gradient(90deg,rgba(0,0,0,.35),#000 45%)}
+.ghost.on{animation:ghostin 1.8s ease-out .15s forwards,ghostfloat 3.2s ease-in-out 2s infinite}
+.ghost.leave{animation:ghostout .8s ease-in forwards}
+@keyframes ghostin{0%{opacity:0;transform:translateY(14px) scale(1.08);filter:blur(10px)}60%{opacity:.55;filter:blur(2px)}100%{opacity:.45;transform:none;filter:blur(0)}}
+@keyframes ghostfloat{0%,100%{opacity:.45;transform:translateY(0)}50%{opacity:.36;transform:translateY(-7px)}}
+@keyframes ghostout{from{opacity:.4;filter:blur(0)}to{opacity:0;transform:translateY(-16px) scale(.96);filter:blur(8px)}}
+@media (prefers-reduced-motion:reduce){.ghost.on{animation:none;opacity:.35}.ghost.leave{animation:none;opacity:0}}
 </style></head><body>
 <div id="app">
   <div id="back"></div><div id="veil"></div>
@@ -433,7 +446,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--blue);cursor:pointer
   <section class="sc" id="s1"><div class="in"><button class="env" id="env" aria-label="편지 열기"><span class="ew"><img class="flap" src="img/env_flap.webp" alt=""><img class="body" src="img/env_body.webp" alt="빨간 뚜껑의 편지 봉투"></span></button></div></section>
 
   <!-- 2 편지 -->
-  <section class="sc" id="s2"><div class="in" style="position:relative"><div class="env2pos f" aria-hidden="true"><span class="ew env2"><img class="flap" src="img/env_flap.webp" alt=""></span></div><div class="env2pos" aria-hidden="true"><span class="ew env2"><img class="body" src="img/env_body.webp" alt=""></span></div><div class="paper"><div>사과파이 가게 사장님께<br><br>날씨가 더워져 사과밭을 옮기게 됐어요. <b class="rd">이제 사과를 보내 드릴 수 없어요.</b><div class="sig">사과밭 농장주 드림</div></div></div><button class="btn" id="read2" hidden>다 읽었어요</button></div></section>
+  <section class="sc" id="s2"><div class="in" style="position:relative"><div class="env2pos f" aria-hidden="true"><span class="ew env2"><img class="flap" src="img/env_flap.webp" alt=""></span></div><div class="env2pos" aria-hidden="true"><span class="ew env2"><img class="body" src="img/env_body.webp" alt=""></span></div><div class="paper"><div class="ghost" id="ghost2" aria-hidden="true"><img src="img/farmer.webp" alt=""></div><div class="ptxt">사과파이 가게 사장님께<br><br>날씨가 더워져 사과밭을 옮기게 됐어요. <b class="rd">이제 사과를 보내 드릴 수 없어요.</b><div class="sig">사과밭 농장주 드림</div></div></div><button class="btn" id="read2" hidden>다 읽었어요</button></div></section>
 
   <!-- 3 짐작 -->
   <section class="sc" id="s3"><div class="in"><div class="mapwrap">
@@ -612,8 +625,8 @@ S[1]={act:'1막 · 파이 가게에 온 편지',bd:'shop',L:'chef2',R:'chef1',en
    ()=>ask([['편지 열기','r',openEnv]],['nar','봉투를 눌러서 열어 보세요.']))}};
 S[2]={act:'1막 · 파이 가게에 온 편지',bd:'shop',L:'chef1',R:'chef3',enter(){const s2=$('#s2');s2.classList.remove('from-env');const f=fromEnv&&!RM;fromEnv=false;box.hidden=!!f;measure();
   if(f){void s2.offsetWidth;s2.classList.add('from-env');setTimeout(()=>{s2.classList.remove('from-env');talk2()},1450);return}talk2()}};
-function talk2(){box.hidden=true;setCast('chef1','chef3');light(null);measure();const b=$('#read2');b.hidden=false;
-  b.onclick=()=>{b.hidden=true;say([['chef1','사과를 <b class="rd">못 받는다고?!</b>',{shout:'사과를<br>못 받는다고?!'}],['chef3','파이는 어떡해? 정말 날씨 때문에 옮기는 건지 확인하자.']],()=>ask([['확인하러 가자!','r',()=>go(3)]]))}}
+function talk2(){box.hidden=true;setCast('chef1','chef3');light(null);measure();const g=$('#ghost2');g.classList.remove('on','leave');void g.offsetWidth;g.classList.add('on');const b=$('#read2');b.hidden=false;
+  b.onclick=()=>{b.hidden=true;g.classList.add('leave');say([['chef1','사과를 <b class="rd">못 받는다고?!</b>',{shout:'사과를<br>못 받는다고?!'}],['chef3','파이는 어떡해? 정말 날씨 때문에 옮기는 건지 확인하자.']],()=>ask([['확인하러 가자!','r',()=>go(3)]]))}}
 S[3]={act:'2막 · 북쪽으로 출발',bd:'road',L:'chef3',R:'chef2',enter(){
   say([['chef3','사과밭은 어디로 갔을까?'],['chef2','날씨를 따랐다면… 시원한 쪽이겠지?']],()=>note('nar','지도에서 <b>짐작한 곳</b>을 눌러 보세요.'))}};
  S[4]={act:'2막 · 길에서 주운 신문',bd:'road',L:'chef1',R:'chef2',enter(){enter4()}};
