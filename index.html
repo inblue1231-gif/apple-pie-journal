@@ -427,6 +427,25 @@ input[type=range]{width:100%;height:44px;accent-color:var(--blue);cursor:pointer
 @keyframes ghostfloat{0%,100%{opacity:.45;transform:translateY(0)}50%{opacity:.36;transform:translateY(-7px)}}
 @keyframes ghostout{from{opacity:.4;filter:blur(0)}to{opacity:0;transform:translateY(-16px) scale(.96);filter:blur(8px)}}
 @media (prefers-reduced-motion:reduce){.ghost.on{animation:none;opacity:.35}.ghost.leave{animation:none;opacity:0}}
+
+/* 취재 기사 틀 */
+.rp-dateline{display:flex;align-items:center;gap:14px;margin:16px 0 4px;font-family:Pop}
+.rp-dateline .rmap{width:88px;height:auto;flex:none}
+.rmap path:not(.ar){fill:#efe5cb;stroke:#bba886;stroke-width:2}
+.rp-dateline b{display:block;font-size:clamp(20px,2.3vw,24px);color:var(--report-accent)}
+.rp-dateline span{display:block;font-size:18px;color:#7b5a40}
+.rp-scene p{font-size:clamp(18px,1.9vw,21px)!important}
+.rp-quote{margin:0 0 34px;padding:18px 22px;background:#fff6e3;border-left:6px solid var(--report-accent);border-radius:0 14px 14px 0}
+.rp-quote p{margin:0 0 8px;font:clamp(22px,2.8vw,30px)/1.4 Pop;color:#4a281c;word-break:keep-all}
+.rp-quote cite{font-style:normal;font-size:16px;color:#7b5a40}
+.rp-chart{margin:-14px 0 34px}
+.rp-chart svg{width:100%;height:auto;display:block;font-family:'Noto Sans KR',sans-serif}
+.rp-chart figcaption{font-size:16px;color:#7b5a40;margin-top:8px}
+.report-kick{font:clamp(24px,3.2vw,34px)/1.35 Pop;color:var(--report-accent);border-left:6px solid var(--report-accent);padding:4px 0 4px 18px;margin:6px 0 30px;word-break:keep-all}
+.rp-src{font-size:15px;line-height:1.8;color:#705445;border-top:1px solid #e5d9c2;padding-top:14px;margin:0}
+.rp-src b{font-family:Pop;margin-right:10px;color:#593225}
+.rp-src a{color:#246ca8;text-underline-offset:3px}
+@media (max-width:760px){.rp-quote p{font-size:21px}.rp-dateline .rmap{width:72px}}
 </style></head><body>
 <div id="app">
   <div id="back"></div><div id="veil"></div>
@@ -507,7 +526,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--blue);cursor:pointer
     <div class="end10" id="end10" hidden>
     <div class="banner">사과는 날씨<em>만</em> 따라 움직이지 않았다</div>
     <div class="line castline" aria-hidden="true"><img src="img/chef1.webp" alt=""><img src="img/chef2.webp" alt=""><img src="img/chef3.webp" alt=""><img src="img/sun.webp" alt=""><img src="img/shopper.webp" alt=""><img src="img/worker.webp" alt=""><img src="img/plain.webp" alt=""><img src="img/city.webp" alt=""><img src="img/farmer.webp" alt=""></div>
-    <div class="ending-note"><p>기온이 달라졌습니다. 수익성·일손·병·도시화 때문에 사과밭을 그만두거나 바꾼 사례도 확인했습니다. 각 요인이 전국의 분포를 얼마나 바꿨는지는 아직 알 수 없습니다.</p><p class="ending-question"><b>남은 질문</b> 경기·충청의 몫은 1975년 40칸에서 2026년 15칸으로 줄었습니다. 이 지역에서는 무엇이 작용했을까요?</p></div>
+    <div class="ending-note"><p>기온이 올랐습니다. 그리고 수익성·일손·병·도시 때문에 사과밭을 닫거나 다른 밭으로 바꾼 곳도 있었습니다. 사과밭은 날씨 하나로 움직이지 않았습니다.</p><p class="ending-question"><b>남은 질문</b> 경기·충청의 몫은 1975년 40칸에서 2026년 15칸으로 줄었습니다. 이 지역에서는 무엇이 작용했을까요?</p></div>
     <div class="row"><button class="btn" id="again">다시 보기</button></div>
      <details class="methods"><summary>조사 방법과 출처</summary><p class="note">각 요인이 전국 재배지 변화에 기여한 비중은 계산하지 않았습니다.<br>
      재배면적: 통계청 KOSIS 시도별 사과 재배면적(1975~2026년). '사과밭 한가운데'는 시도별 넓이로 계산한 값이라, 농부들이 실제로 옮겨 간 길은 아니에요. '100칸'은 전국 사과밭 넓이를 100으로 나눈 몫이에요. 각 지역의 칸 수는 반올림해 합계가 100과 다를 수 있어요.<br>
@@ -689,38 +708,75 @@ function enter5(){const f=$('#field');f.classList.remove('talk');f.querySelector
  else{box.hidden=true;measure();light(null)}}
 /* 다섯 요인: 장면에서 열리는 독립 취재 페이지 */
 const REPORTS={
- 날씨:{title:'따뜻해진 강원에 새 사과밭이 생겼다',deck:'기온이 오르면서 추위 때문에 사과를 키우기 어려웠던 곳에도 농부가 나무를 심었다.',stat:'158km ↑',statLabel:'11.7℃ 기준선의 북상 거리. 1975년의 기준 기온과 2025년을 비교.',
- blocks:[
-  ['북쪽으로 이동한 기온선','1971~1975년 사과밭이 있던 곳의 연평균 기온은 11.7℃였다. 같은 기온인 곳을 2025년 자료에서 찾으면 158km 북쪽이다. 기온 변화로 북쪽에서 사과를 키울 수 있는 여건이 달라졌다.','KOSIS 시도별 사과 재배면적 · Open-Meteo ERA5 연평균 기온 직접 계산'],
-  ['양구에 새로 심은 사과나무','경북 영천에서 사과를 키우던 박현수 씨는 2018년 강원 양구에 땅을 사고 2020년부터 사과나무를 심었다. 영천에서는 10일마다 하던 방제를 양구에서는 15일마다 했다고 전했다. 기후 변화가 만든 재배 여건을 농부가 새 밭으로 연결한 사례다.','mbc']],
- method:'11.7℃는 옛 사과밭의 비교 기준이며 사과 재배 적정 온도는 아니다.'},
- 사과값:{title:'사과 농사의 소득 이점이 줄었다',deck:'같은 면적에서 사과 농사가 고추보다 많이 벌었지만, 그 차이가 좁혀졌다. 담배와의 소득 비교 자료는 확인되지 않았다.',stat:'2.1배 → 1.05배',statLabel:'노지고추 대비 사과의 10a당 실질소득 · 1994년 → 2000년 전국 평균.',
- blocks:[
-  ['고추보다 얼마나 더 벌었나','1994년 10a당 실질소득은 사과 215만 원, 노지고추 104만 6천 원이었다. 2000년에는 사과 134만 7천 원, 노지고추 128만 6천 원이었다. 사과 소득은 37% 줄고, 고추와의 차이는 6만 1천 원까지 좁혀졌다.','krei03'],
-  ['영주 농부가 나무를 벤 이유','1999년 취재 당시 영주의 손정자 씨는 수해까지 겹친 전년도 사과밭 2천 평에서 받은 돈이 500만 원도 안 됐고, 3년째 농사를 망쳤다고 말했다. 나무를 베고 2년 정도 고추를 심어 본 뒤 사과 농사를 다시 검토할 생각이었다. 마을의 다른 밭도 고추·담배밭으로 바뀌었다.','maeil99'],
-  ['사과 판매가격은 얼마나 떨어졌나','전국 사과 농가판매가격은 1999년 1kg당 1,505원에서 2000년 806원으로 46% 낮아졌다. 하지만 2001년에는 1,220원으로 다시 올랐다. 이 가격 변화는 영주 농가가 1998년에 나무를 벤 이유를 직접 설명하는 수치는 아니다.','krei04']],
- method:'소득은 판매액에서 경영비를 뺀 금액이다. 전국 평균으로 영주의 고추·담배 수입을 계산할 수는 없다. 당시 그 농가의 고추·담배 소득은 확인되지 않았다.'},
- 일손:{title:'돌볼 사람이 줄어 과원을 닫았다',deck:'나무를 돌볼 사람과 인건비는 사과밭을 계속 유지할지 결정하는 조건이다.',stat:'−491ha',statLabel:'2024년 전국 사과 재배면적의 전년 대비 감소.',
- blocks:[
-  ['늙은 나무와 농부','통계청은 2023년 사과 재배면적 감소 이유로 농촌 고령화에 따른 노후 과수원 폐원 등을 꼽았다. 농부가 새 나무를 심어 과원을 이어가지 못하면 사과밭이 폐원한다.','kostat23'],
-  ['인건비가 오른 다음 해','2024년 사과 재배면적은 33,298ha로 전년보다 491ha 줄었다. 통계청은 인건비 상승 등을 감소 이유로 들었다. 사과나무를 돌보고 수확할 노동력을 구하는 비용이 밭을 유지하는 부담이 됐다.','kostat24']],
- method:'491ha는 2024년 전체 감소 면적이며 인건비만으로 줄어든 면적은 아니다.'},
- 병:{title:'과수화상병으로 사과밭을 폐원했다',deck:'병이 번지는 것을 막으려고 감염된 나무를 제거한다. 충주에서는 실제 폐원 면적이 집계됐다.',stat:'358ha',statLabel:'2018~2024년 충주에서 과수화상병으로 폐원한 사과밭.',
- blocks:[
-  ['병이 나면 나무를 제거한다','과수화상병은 사과·배 등에 생기는 세균병이다. 감염이 확인되면 병의 확산을 막기 위해 방제 명령을 내린다. 감염 정도에 따라 과원 일부 또는 전체의 나무를 제거하고 폐원한다.','rdaRule'],
-  ['충주에서 폐원한 358ha','농촌진흥청이 집계한 충주의 과수화상병 폐원 면적은 2018~2024년 358ha다. 같은 지역의 사과 재배면적은 2018년 1,898ha에서 2025년 955ha로 줄었다. 그중 병으로 폐원한 면적이 별도로 확인되는 것이다.','rda25'],
-  ['다시 심는 것도 기다려야 한다','과수화상병으로 폐원한 과원에는 일정 기간 사과·배를 다시 심을 수 없다. 재식재 금지 기간은 2025년 18개월로 단축됐다. 나무를 제거하는 데서 끝나지 않고 다음 재배까지 시간이 걸린다.','rda25']],
- method:'358ha는 충주의 과수화상병 폐원 면적이다. 충주 사과밭 전체 감소분 943ha와는 다르다.'},
- 도시:{title:'도시가 커지며 대구의 사과밭이 줄었다',deck:'대구의 도시가 확장되고 사과를 재배하는 지역도 달라졌다.',stat:'9,523ha',statLabel:'1960년대 초 대구의 사과 재배면적. 당시 전국의 약 83%.',
- blocks:[
-  ['전국 사과의 중심이었던 대구','1960년대 초 대구의 사과밭은 9,523ha로 전국의 83%였다. 이후 대구의 도시 면적이 넓어지면서 사과 재배지는 크게 줄었다.','maeil18'],
-  ['도시화와 작물 전환','농림축산식품부는 1993년부터 약 10년간 전국 사과 재배면적이 감소한 이유로 도시화와 재배 품목의 다변화를 들었다. 일부 밭은 도시 확장에 밀리고, 일부는 다른 작물을 심는 땅이 됐다.','mafra24'],
-  ['다른 지역에서도 사과를 키웠다','대구 밖으로 사과 재배기술이 퍼진 것도 주산지가 달라진 이유로 제시된다. 대구의 밭이 줄고 다른 지역에서 사과를 심으면서 전국 사과밭의 분포가 바뀌었다.','maeil18']],
- method:'도시화·기후·재배기술이 대구의 감소에 각각 얼마나 기여했는지는 집계되지 않았다.'}
+ 날씨:{where:'경북 영천 → 강원 양구',when:'2018~2020년',pins:[[35.97,128.94,'영천'],[38.11,127.99,'양구']],arrow:1,
+ title:'따뜻해진 강원에 새 사과밭이 생겼다',deck:'기온이 오르면서 추위 때문에 사과를 키우기 어려웠던 곳에도 농부가 나무를 심었다.',
+ scene:['영천에서 양구로','경북 영천에서 사과를 키우던 박현수 씨는 2018년 강원 양구에 땅을 샀다. 2020년부터 그 땅에 사과나무를 심었다. 영천에서는 10일마다 하던 약 치기를 양구에서는 15일마다 했다.'],
+ stat:'158km ↑',statLabel:'사과밭이 있던 곳의 연평균 기온 11.7℃ 선이 1975년부터 2025년까지 북쪽으로 올라간 거리',
+ chart:'spray',
+ blocks:[['북쪽으로 올라간 기온선','1971~1975년 사과밭이 있던 곳의 연평균 기온은 11.7℃였다. 2025년에는 같은 기온인 곳이 158km 북쪽에 있다.']],
+ kick:'날씨는 사과밭이 북쪽으로 갈 길을 열었다.',src:['mbc','calc']},
+ 사과값:{where:'경북 영주',when:'1999년',pins:[[36.81,128.62,'영주']],
+ title:'사과 농사의 소득 이점이 줄었다',deck:'같은 면적에서 사과 농사가 고추보다 많이 벌었지만, 그 차이가 좁혀졌다.',
+ scene:['3년째 망친 사과 농사','1999년 경북 영주의 손정자 씨는 사과나무를 베어 냈다. 수해까지 겹친 전년도, 사과밭 2천 평에서 받은 돈은 500만 원이 안 됐다. 3년째 농사를 망친 뒤였다. 손 씨는 그 자리에 2년 정도 고추를 심기로 했다. 마을의 다른 사과밭도 고추밭과 담배밭으로 바뀌었다.'],
+ stat:'2.1배 → 1.05배',statLabel:'같은 넓이(10a)에서 사과가 노지고추보다 번 돈 · 1994년 → 2000년 전국 평균',
+ chart:'income',
+ blocks:[['고추와 차이가 거의 사라졌다','1994년 10a당 실질소득은 사과 215만 원, 노지고추 104만 6천 원이었다. 2000년에는 사과 134만 7천 원, 노지고추 128만 6천 원이었다. 6년 사이 사과 소득은 37% 줄었다.']],
+ kick:'돈이 안 되면 사과밭은 다른 밭이 된다.',src:['maeil99','krei03']},
+ 일손:{where:'수확철 사과 농가',when:'2024년 11월',pins:[],
+ title:'돌볼 사람이 줄어 과원을 닫았다',deck:'나무를 돌볼 사람과 인건비는 사과밭을 계속 유지할지 결정하는 조건이다.',
+ scene:['일당 10만 원에도 사람이 없다','2024년 11월 수확철, 8,000㎡ 사과밭에 자원봉사자 80명이 모였다. 10만 원이 넘는 일당을 줘도 사과를 딸 사람을 구하지 못해서다.'],
+ quote:['사과를 동시에 수확하니까 일손이 너무 없어요.','이규대 · 사과 농가'],
+ stat:'−491ha',statLabel:'2024년 전국 사과 재배면적, 1년 사이 줄어든 넓이',
+ chart:'old',
+ blocks:[['늙은 나무, 늙은 농부','통계청은 2023년 사과밭이 줄어든 이유로 농촌 고령화에 따른 오래된 과수원 폐원을 꼽았다. 2024년 과수 농가 100곳 가운데 64곳은 65세 이상이 꾸린다.'],
+  ['인건비가 오른 다음 해','2024년 사과 재배면적은 33,298ha로 전년보다 491ha 줄었다. 통계청은 인건비 상승을 이유로 들었다.']],
+ kick:'일손이 없으면 사과밭은 문을 닫는다.',src:['ytn24','kostat23','kostat24','khan26']},
+ 병:{where:'충북 충주 엄정면',when:'2020년 6월',pins:[[36.99,127.93,'충주']],
+ title:'과수화상병으로 사과밭을 폐원했다',deck:'병이 번지는 것을 막으려고 감염된 나무를 제거한다. 충주에서는 실제 폐원 면적이 집계됐다.',
+ scene:['40년 키운 사과밭을 엎던 날','2020년 6월, 충주 엄정면의 김영준 씨는 약 7천 평의 사과밭을 엎어야 했다. 40년 넘게 사과 농사를 지어 온 밭이었다. 잎이 며칠 사이에 시들어 신고했더니 과수화상병이었다. 그달 23일까지 충주와 제천에서만 427농가, 240.2ha가 병에 걸렸다.'],
+ quote:['요즘 한 숨도 못 잔다','김영준 · 충주 사과 농가'],
+ stat:'358ha',statLabel:'2018~2024년 충주에서 과수화상병으로 폐원한 사과밭',
+ chart:'chungju',
+ blocks:[['감염되면 나무를 묻는다','과수화상병은 사과·배에 생기는 세균병이다. 감염이 확인되면 방제 명령에 따라 과원 일부 또는 전체의 나무를 뽑아 묻고 폐원한다. 폐원한 땅에는 18개월 동안 사과·배를 다시 심을 수 없다.'],
+  ['충주 사과밭의 절반이 사라졌다','충주의 사과밭은 2018년 1,898ha에서 2025년 955ha로 줄었다. 줄어든 943ha 가운데 358ha가 과수화상병으로 폐원한 밭이다.']],
+ kick:'병이 돌면 사과밭은 땅에 묻힌다.',src:['mecon20','rdaRule','rda25']},
+ 도시:{where:'대구 동구 평광동',when:'1960년대 → 지금',pins:[[35.87,128.6,'대구']],
+ title:'도시가 커지며 대구의 사과밭이 줄었다',deck:'대구의 도시가 확장되고 사과를 재배하는 지역도 달라졌다.',
+ scene:['대구에 남은 마지막 사과 마을','대구 동구 평광동은 대구에 남은 유일한 사과 마을이다. 다른 곳의 사과밭은 공장과 아파트 단지로 바뀌었다. 평광동은 산골이라 개발이 어려워 남았다. 이곳의 우희윤 씨는 4대째, 50년 가까이 사과 농사를 짓고 있다.'],
+ quote:['사과 재배지의 북상은 기후변화보다는 사과 주산지의 도시 규모가 커지고…','윤태명 · 경북대 사과연구소장 (2018)'],
+ stat:'9,523ha',statLabel:'1960년대 초 대구의 사과 재배면적. 당시 전국의 83%.',
+ chart:'daegu',
+ blocks:[['전국 사과의 중심이었던 대구','1960년대 초 대구의 사과밭은 9,523ha로 전국의 83%였다. 대구의 도시가 넓어지면서 사과밭은 크게 줄었다.'],
+  ['나라도 같은 이유를 꼽았다','농림축산식품부는 1993년부터 약 10년간 전국 사과 재배면적이 줄어든 이유로 도시화와 재배 품목의 다변화를 들었다.']],
+ kick:'대구의 사과밭 자리에는 아파트와 공장이 들어섰다.',src:['maeil11','mbc24b','maeil18','mafra24']}
 };
+SRC.ytn24=['YTN, 2024','https://www.ytn.co.kr/_ln/0115_202411090513250884'];
+SRC.khan26=['경향신문, 2026','https://www.khan.co.kr/article/202604132019015/'];
+SRC.mecon20=['M이코노미뉴스, 2020','https://www.m-economynews.com/news/article.html?no=28933'];
+SRC.maeil11=['매일신문, 2011','https://www.imaeil.com/page/view/2011051914021728045'];
+SRC.mbc24b=['대구MBC, 2024','https://dgmbc.com/NewsArticle/615604'];
+const RCH={
+ spray:()=>{const bar=(y,l,d,c)=>`<text x="0" y="${y+24}" font-size="22" fill="#593225" font-family="Pop">${l}</text><rect x="80" y="${y}" width="${d*16}" height="34" rx="8" fill="${c}"/><text x="${90+d*16}" y="${y+25}" font-size="22" fill="${c}" font-family="Pop">${d}일마다</text>`;
+  return `<svg viewBox="0 0 440 104" role="img" aria-label="약 치는 간격: 영천 10일, 양구 15일">${bar(8,'영천',10,'#c9b48c')}${bar(60,'양구',15,'var(--report-accent)')}</svg><figcaption>약 치는 간격 · 박현수 씨 과수원</figcaption>`},
+ income:()=>{const H=150,y=v=>170-v/240*H,g=(x,yr,a,b)=>`<rect x="${x}" y="${y(a)}" width="46" height="${170-y(a)}" fill="#ec644a"/><text x="${x+23}" y="${y(a)-8}" text-anchor="middle" font-size="19" fill="#ec644a" font-family="Pop">${a}</text><rect x="${x+54}" y="${y(b)}" width="46" height="${170-y(b)}" fill="#7f9a4c"/><text x="${x+77}" y="${y(b)-8}" text-anchor="middle" font-size="19" fill="#5f7a33" font-family="Pop">${b}</text><text x="${x+50}" y="198" text-anchor="middle" font-size="21" fill="#593225" font-family="Pop">${yr}년</text>`;
+  return `<svg viewBox="0 0 440 210" role="img" aria-label="10a당 실질소득: 1994년 사과 215만 원, 고추 104.6만 원 / 2000년 사과 134.7만 원, 고추 128.6만 원"><line x1="20" x2="420" y1="170" y2="170" stroke="#b9a786" stroke-width="2"/>${g(50,1994,215,104.6)}${g(260,2000,134.7,128.6)}<rect x="300" y="4" width="16" height="16" fill="#ec644a"/><text x="322" y="18" font-size="18" fill="#593225">사과</text><rect x="364" y="4" width="16" height="16" fill="#7f9a4c"/><text x="386" y="18" font-size="18" fill="#593225">고추</text></svg><figcaption>10a당 실질소득(만 원) · 전국 평균</figcaption>`},
+ grid:(n,c,lab)=>{let s='';for(let i=0;i<100;i++){const x=(i%20)*21,y=Math.floor(i/20)*21;s+=`<rect x="${x}" y="${y}" width="18" height="18" rx="4" fill="${i<n?c:'#e9dfc8'}"/>`}return `<svg viewBox="0 0 420 104" role="img" aria-label="${lab}">${s}</svg>`},
+ old:()=>RCH.grid(64,'var(--report-accent)','과수 농가 100곳 중 64곳이 65세 이상')+'<figcaption>과수 농가 100곳 중 <b>64곳</b>은 65세 이상이 꾸린다 · 2024년</figcaption>',
+ daegu:()=>RCH.grid(83,'#ec644a','전국 사과밭 100칸 중 83칸이 대구')+'<figcaption>전국 사과밭 100칸 중 <b>83칸</b>이 대구 · 1960년대 초</figcaption>',
+ chungju:()=>{const W=400/1898,a=955*W,b=358*W;
+  return `<svg viewBox="0 0 440 150" role="img" aria-label="충주 사과밭 2018년 1,898ha, 2025년 955ha. 줄어든 943ha 중 358ha가 과수화상병 폐원"><text x="0" y="22" font-size="20" fill="#593225" font-family="Pop">2018년 1,898ha</text><rect x="0" y="32" width="400" height="32" rx="6" fill="#9fc27a"/>
+  <text x="0" y="98" font-size="20" fill="#593225" font-family="Pop">2025년 955ha</text><rect x="0" y="108" width="${a}" height="32" rx="6" fill="#9fc27a"/><rect x="${a+3}" y="108" width="${b}" height="32" rx="6" fill="var(--report-accent)"/><rect x="${a+b+6}" y="109.5" width="${400-a-b-6}" height="29" rx="6" fill="none" stroke="#c9b48c" stroke-width="2.5" stroke-dasharray="6 5"/>
+  <text x="${a+b/2+3}" y="130" text-anchor="middle" font-size="18" fill="#fff" font-family="Pop">358</text></svg><figcaption><b style="color:var(--report-accent)">■</b> 과수화상병으로 폐원 358ha · <span style="color:#a08b6a">┅</span> 그 밖에 줄어든 585ha</figcaption>`}};
+function rmap(d){if(!d.pins.length)return '';const P=d.pins.map(([a,o,l])=>LL(a,o));
+ const ar=d.arrow?`<path class="ar" d="M${P[0][0]} ${P[0][1]}Q${P[0][0]+60} ${(P[0][1]+P[1][1])/2} ${P[1][0]} ${P[1][1]+14}" fill="none" stroke="var(--report-accent)" stroke-width="12" stroke-dasharray="20 14" stroke-linecap="round"/>`:'';
+ return `<svg class="rmap" viewBox="0 0 392 532" aria-hidden="true">${mapPaths()}${ar}${P.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="30" fill="var(--report-accent)" stroke="#fff" stroke-width="9"/>`).join('')}</svg>`}
 let reportWitness=null,reportReturning=false;
 function renderReport(i){const w=WIT[i],d=REPORTS[w.k];reportWitness=i;const page=$('#report');page.dataset.topic=w.k;$('#reportCounter').textContent=`${i+1} / 5`;
- $('#reportBody').innerHTML=`<div class="report-eyebrow">${icon(w.k,34)} 취재 기록 ${String(i+1).padStart(2,'0')} · ${w.label||w.k}</div><h1 id="reportTitle">${d.title}</h1><p class="report-deck">${d.deck}</p><div class="report-stat"><strong>${d.stat}</strong><span>${d.statLabel}</span></div>${d.blocks.map(([h,p,src])=>`<section class="report-block"><h2>${h}</h2><p>${p}</p>${src?`<p class="src">자료: ${SRC[src]?lk(src):src}</p>`:''}</section>`).join('')}<aside class="report-method"><b>자료 기준</b><p>${d.method}</p></aside>`;
+ const cites=[...new Set(d.src)].filter(k=>SRC[k]).map(lk).join(' · ')+(d.src.includes('calc')?' · KOSIS·ERA5 직접 계산':'');
+ $('#reportBody').innerHTML=`<div class="report-eyebrow">${icon(w.k,34)} 취재 기록 ${String(i+1).padStart(2,'0')} · ${w.label||w.k}</div><div class="rp-dateline">${rmap(d)}<div><b>${d.where}</b><span>${d.when}</span></div></div><h1 id="reportTitle">${d.title}</h1><p class="report-deck">${d.deck}</p>
+ <section class="report-block rp-scene"><h2>${d.scene[0]}</h2><p>${d.scene[1]}</p></section>${d.quote?`<blockquote class="rp-quote"><p>“${d.quote[0]}”</p><cite>${d.quote[1]}</cite></blockquote>`:''}
+ <div class="report-stat"><strong>${d.stat}</strong><span>${d.statLabel}</span></div><figure class="rp-chart">${RCH[d.chart]()}</figure>
+ ${d.blocks.map(([h,p])=>`<section class="report-block"><h2>${h}</h2><p>${p}</p></section>`).join('')}<p class="report-kick">${d.kick}</p><p class="rp-src"><b>취재원</b>${cites}</p>`;
  page.hidden=false;const rs=$('#reportScroll');rs.style.scrollBehavior='auto';rs.scrollTop=0;rs.focus({preventScroll:true});requestAnimationFrame(()=>{rs.scrollTop=0;requestAnimationFrame(()=>{rs.scrollTop=0;rs.style.scrollBehavior=''})})}
 function meet(i){if(talking)return;talking=true;reportReturning=false;$('#field').classList.add('talk');W5.forEach(x=>x.el.classList.toggle('me',x.i===i));box.hidden=true;measure();history.pushState({appleReport:i},'',`#report-${['weather','income','labor','disease','city'][i]}`);renderReport(i)}
 function leaveReport(save=false,fromHistory=false){if(reportWitness===null)return;const i=reportWitness,w=WIT[i],o=W5[i];if(save){addFact(w.k);tray();o.el.classList.add('got');o.el.querySelector('.q').textContent='✓'}
@@ -783,8 +839,7 @@ function kick(){const L=$('#slotL');L.classList.remove('kick');void L.offsetWidt
  setTimeout(()=>{$('#sign').classList.add('drop');
    say([['chef1','어딜 날씨 탓<b class="rd">만</b> 해요!!',{shout:'어딜 날씨탓만 해요!!'}],
     ['farmer','아이고… 날씨 <b>하나</b>로 다 설명하려 했구나.',{fn:showFive}],
-    ['nar','날씨도 이유 중 <b>하나</b>예요. 하지만 하나뿐은 아니었어요.'],
-    ['nar','우리가 본 사례는 다른 이유들이 실제로 작동하는 모습을 보여 줘요. 하지만 전국의 변화에 각각 얼마나 영향을 줬는지는 아직 몰라요.']],
+    ['nar','날씨도 이유 중 <b>하나</b>예요. 하지만 하나뿐은 아니었어요.']],
     ()=>ask([['파이 가게로 돌아가기','r',()=>go(9)]]))},RM?0:260)}
 function showFive(){const f=$('#five');if(!f.hidden)return;$('#sign').hidden=true;$('#gaugeRow').hidden=true;
  f.innerHTML=WIT.map((w,i)=>`<span class="fc${w.k==='날씨'?' one':''}" style="--d:${(i*.12).toFixed(2)}s;background:${TINT[w.k]}">${icon(w.k,38)}<b>${w.label||w.k}</b></span>`).join('')+'<p class="fcap">날씨는 다섯 단서 중 <b class="rd">하나</b></p>';f.hidden=false}
