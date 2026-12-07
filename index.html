@@ -205,7 +205,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--blue);cursor:pointer
 .hl b{font-weight:400;font-variant-numeric:tabular-nums}
 .ncols{display:flex;gap:clamp(12px,2.4vw,28px);align-items:flex-start;border-top:2px solid var(--br);padding-top:10px}
 .nmap{position:relative;flex:none}.nmap .map{width:clamp(190px,min(26vw,calc((100svh - var(--vh) - var(--bar) - var(--boxh) - 270px)*.84)),330px)}
-.nyr{position:absolute;left:0;top:0;font-family:Pop,sans-serif;font-size:clamp(30px,3vw,44px);color:var(--blue);background:#fffdf2;border-radius:10px;padding:0 6px}
+.nyr{position:absolute;left:0;top:0;font-family:Pop,sans-serif;font-size:20px;line-height:1.2;color:var(--blue);background:#fffdf2;border:2px solid var(--blue);border-radius:12px;padding:1px 8px}@media (max-width:760px),(max-aspect-ratio:4/5){.nyr{font-size:16px;padding:0 6px}}
 .ntext{flex:1;border-left:2px solid #d9c8a8;padding-left:clamp(10px,2vw,22px);font-size:clamp(18px,1.4vw,21px);line-height:1.65}
 .ntext p{margin:0 0 10px}.ntext b{font-weight:800}.ncap{font-size:18px;opacity:.75}
 .vc{position:relative;margin:6px 0 4px}.vc svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
@@ -380,6 +380,8 @@ input[type=range]{width:100%;height:44px;accent-color:var(--blue);cursor:pointer
   #s3 .map{width:min(46vw,200px)!important}
   #s4 .nmap .map{width:min(48vw,210px)!important;max-height:none}
 }
+#s8 .v-main .vl{height:auto;max-height:none}#s8 .vh small{font-size:.75em;color:#8a6d55}#s8 .v3 span{display:flex;flex-direction:column;align-items:center}#s8 .v3 i{font-style:normal;font-size:18px;color:#6b4a35}#s8 .vnote{margin:2px 0 0;font-size:16px;color:#8a6d55;text-align:center}#s8 .v-secondary svg{width:100%;height:auto;max-height:none}#s8 .v-secondary small{font-size:16px}
+@media (max-width:760px),(max-aspect-ratio:4/5){#s8 .v-main .vl{max-height:none}#s8 .v3 i{font-size:15px}#s8 .vnote,#s8 .v-secondary small{font-size:15px}}
 </style></head><body>
 <div id="app">
   <div id="back"></div><div id="veil"></div>
@@ -703,11 +705,21 @@ function draw7(t){const n=YR.length-1,f=t*n,i=Math.min(n,Math.floor(f)),k=f-i,a=
  $('#toWitness7').onclick=()=>go(6);
 
 /* 8 강원 V: 기온은 계속 올랐는데 강원 사과밭은 줄었다 늘었다 */
-function enterV(){const A=[1536,114,2214],years=[1981,2007,2026],X=years.map(y=>58+(y-1981)/45*296),ay=a=>145-a/2500*120;
- const dots=A.map((a,i)=>`<circle cx="${X[i].toFixed(1)}" cy="${ay(a).toFixed(1)}" r="6" fill="${RED}" stroke="#fff" stroke-width="3"/>`).join('');
+function enterV(){const A=[861, 1240, 1163, 1347, 1394, 1408, 1536, 1213, 1217, 1097, 868, 670, 564, 559, 602, 593, 617, 552, 483, 461, 464, 536, 497, 427, 335, 289, 262, 225, 168, 159, 144, 125, 114, 184, 199, 216, 321, 434, 516, 522, 721, 831, 930, 947, 1092, 1124, 1579, 1630, 1679, 1748, 1953, 2214],T=[11.42, 10.07, 11.01, 10.97, 11.1, 9.26, 9.83, 11.2, 10.87, 9.94, 10.01, 9.66, 10.57, 10.7, 11.47, 11.35, 10.72, 10.73, 10.44, 11.86, 10.76, 10.56, 11.19, 12.14, 11.54, 11.18, 11.02, 11.1, 11.32, 11.89, 10.87, 11.63, 11.9, 11.58, 11.46, 10.86, 10.6, 10.62, 10.77, 11.88, 12.18, 12.18, 11.46, 11.29, 12.01, 11.68, 11.92, 11.59, 12.27, 12.83, 12.19],Y0=1975,Y1=2026,px=y=>56+(y-Y0)/(Y1-Y0)*520,ay=a=>172-a/2400*152,ty=v=>62-(v-9.2)/3.8*56,
+ PT=[[1981,1536],[2007,114],[2026,2214]],TP=[[1975,1981,10.5],[1981,2007,11.0],[2007,2025,11.7]];
+ const line=(ys,f,y0=Y0)=>ys.map((v,i)=>px(y0+i).toFixed(1)+','+f(v).toFixed(1)).join(' ');
+ const grid=[0,1000,2000].map(g=>`<line x1="56" x2="576" y1="${ay(g)}" y2="${ay(g)}" stroke="#d9c9a6" stroke-width="${g?1.5:3}" ${g?'stroke-dasharray="5 6"':''}/><text x="48" y="${ay(g)+7}" text-anchor="end" font-size="20" fill="#8a6d55">${g?g.toLocaleString():'0'}</text>`).join('');
+ const ticks=[1975,1981,2007,2026].map(y=>`<line x1="${px(y)}" x2="${px(y)}" y1="172" y2="180" stroke="#8a6d55" stroke-width="2"/>${y===1981?'':`<text x="${px(y)}" y="202" text-anchor="middle" font-size="20" fill="#6b2f1f">${y}</text>`}`).join('');
  const v=$('#vchart');v.classList.remove('drawn');
- v.innerHTML=`<div class="v-main"><div class="vh rd">강원 전체 사과밭 넓이</div><svg class="vl two" viewBox="0 0 400 190" role="img" aria-label="0ha 기준, 1981년 1,536ha, 2007년 114ha, 2026년 2,214ha. 연도 간 간격과 높이를 수치에 맞춰 표시한 세 시점 그래프"><g fill="none" stroke="#d8cbb0" stroke-width="1.5"><path d="M48 25H364M48 85H364M48 145H364"/></g><g fill="#72584a" font-family="sans-serif" font-size="13" text-anchor="end"><text x="43" y="29">2,500</text><text x="43" y="89">1,250</text><text x="43" y="149">0</text></g><text x="8" y="14" fill="#72584a" font-size="12" font-family="sans-serif">ha</text><polyline points="${X.map((x,i)=>x.toFixed(1)+','+ay(A[i]).toFixed(1)).join(' ')}" fill="none" stroke="${RED}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>${dots}<g fill="${RED}" font-family="sans-serif" font-size="17" font-weight="700" text-anchor="middle">${A.map((a,i)=>`<text x="${X[i].toFixed(1)}" y="${(ay(a)-13).toFixed(1)}">${a.toLocaleString()}</text>`).join('')}</g><g fill="#72584a" font-family="sans-serif" font-size="14" text-anchor="middle">${years.map((y,i)=>`<text x="${X[i].toFixed(1)}" y="177">${y}</text>`).join('')}</g></svg><p class="v-source">사과 재배면적 · 통계청 KOSIS · 1981·2007·2026년 세 시점</p></div>
- <div class="v-secondary"><span>춘천 연평균 기온도 달라졌어요</span><small>1975~1981년 10.5℃ · 1981~2007년 11.0℃ · 2007~2025년 11.7℃ (각 기간 평균)</small></div>`;
+ v.innerHTML=`<div class="v-main"><div class="vh rd">강원 전체 사과밭 넓이 <small>(ha, 해마다)</small></div><svg class="vl two" viewBox="0 0 600 208" aria-hidden="true">${grid}
+ <line x1="${px(2021)}" x2="${px(2021)}" y1="18" y2="172" stroke="#a89a8a" stroke-width="2" stroke-dasharray="4 5"/>
+ <polyline pathLength="600" points="${line(A,ay)}" fill="none" stroke="${RED}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+ ${PT.map(([y,a])=>`<circle cx="${px(y).toFixed(1)}" cy="${ay(a).toFixed(1)}" r="8" fill="${RED}" stroke="#fff" stroke-width="3"/>`).join('')}${ticks}</svg>
+ <div class="v3">${PT.map(([y,a])=>`<span><b class="rd">${a.toLocaleString()}ha</b><i>${y}년</i></span>`).join('')}</div>
+ <p class="vnote">세로 점선: 2021년부터 조사 방식이 바뀌어 면적이 한 번에 늘었어요.</p></div>
+ <div class="v-secondary"><span>같은 기간 춘천 기온은 올랐어요</span><svg viewBox="0 0 600 68" aria-hidden="true"><polyline points="${line(T,ty)}" fill="none" stroke="#9dbbe6" stroke-width="2.5" stroke-linejoin="round"/>
+ ${TP.map(([a,b,m])=>`<line x1="${px(a)}" x2="${px(b)}" y1="${ty(m)}" y2="${ty(m)}" stroke="${BLUE}" stroke-width="6" stroke-linecap="round"/>`).join('')}</svg>
+ <small>굵은 선은 기간 평균 <b>10.5℃ → 11.0℃ → 11.7℃</b> · 가는 선은 해마다 기온</small></div>`;
  void v.offsetWidth;v.classList.add('drawn');say([['nar','기온은 계속 올랐지만 강원 사과밭은 <b>1,536 → 114 → 2,214ha</b>. 한 번 크게 줄었다가 다시 늘었어요.']],()=>{box.hidden=true;measure()})}
 $('#toMeet8').onclick=()=>{addFact('v');addFact('yanggu');go(8)};
 
