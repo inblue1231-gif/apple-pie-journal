@@ -382,6 +382,38 @@ input[type=range]{width:100%;height:44px;accent-color:var(--blue);cursor:pointer
 }
 #s8 .v-main .vl{height:auto;max-height:none}#s8 .vh small{font-size:.75em;color:#8a6d55}#s8 .v3 span{display:flex;flex-direction:column;align-items:center}#s8 .v3 i{font-style:normal;font-size:18px;color:#6b4a35}#s8 .vnote{margin:2px 0 0;font-size:16px;color:#8a6d55;text-align:center}#s8 .v-secondary svg{width:100%;height:auto;max-height:none}#s8 .v-secondary small{font-size:16px}
 @media (max-width:760px),(max-aspect-ratio:4/5){#s8 .v-main .vl{max-height:none}#s8 .v3 i{font-size:15px}#s8 .vnote,#s8 .v-secondary small{font-size:15px}}
+
+/* 6막: '다'가 떨어지고 다섯 단서 */
+.sign .h1{overflow:visible}
+.sign .da{display:inline-block;transition:transform .8s cubic-bezier(.5,-.5,.7,1),opacity .8s;transform-origin:50% 80%}
+.sign.drop .da{transform:translate(-40px,190px) rotate(-75deg);opacity:0}
+.sign.drop{animation:signwob .6s}
+@keyframes signwob{0%,100%{transform:rotate(0)}25%{transform:rotate(-5deg)}55%{transform:rotate(4deg)}80%{transform:rotate(-2deg)}}
+.five{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;gap:clamp(8px,1.4vw,16px);width:min(760px,100%)}
+.five[hidden],#gaugeRow[hidden],.sign[hidden]{display:none}
+.five .fc{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:clamp(78px,10vw,118px);padding:10px 12px 8px;border:3px solid var(--br);border-radius:18px;animation:fcin .5s var(--d) both}
+.five .fc b{font-family:Pop;font-size:clamp(18px,2vw,24px);color:var(--br)}
+.five .fc.one{box-shadow:0 0 0 4px #fff,0 0 0 8px var(--red);margin-bottom:6px}
+.five .fcap{width:100%;text-align:center;font-family:Pop;font-size:clamp(22px,2.6vw,34px);margin:10px 0 0;color:var(--br);animation:fcin .5s .7s both}
+@keyframes fcin{from{transform:translateY(24px) scale(.4);opacity:0}to{transform:none;opacity:1}}
+/* 에필로그: 편지 고치기 */
+.fix10,.end10{display:flex;flex-direction:column;align-items:center;gap:clamp(6px,1.2vh,14px);width:100%}
+.fix10[hidden],.end10[hidden]{display:none}
+.fixp{aspect-ratio:auto;width:min(680px,100%);min-width:0;box-sizing:border-box;padding:clamp(22px,4.5%,40px) clamp(22px,7%,56px);font-size:clamp(18px,3.9cqi,26px);line-height:1.6;transform:rotate(-.8deg)}
+.fixp .orig{background:linear-gradient(transparent 62%,#ffe58a 62%)}
+.redins{display:inline;font-family:Kuk,Pop,sans-serif;color:#d8402a}
+.redins .blank{font-style:normal;display:inline-block;min-width:2.4em;text-align:center;border:2px dashed #d8402a;border-radius:8px;padding:0 4px;margin:0 2px;line-height:1.25;color:#e9a497}
+.redins .blank.on{border-color:transparent;color:#d8402a;min-width:0;padding:0;margin:0 1px;animation:inkin .4s}
+@keyframes inkin{from{transform:scale(1.6);opacity:0}}
+#fixS{text-decoration:none;background:linear-gradient(#d8402a,#d8402a) 0 58%/0 3px no-repeat;transition:background-size .6s}
+#fixS.strike{background-size:100% 3px;color:#a48b78}
+.redv{font-family:Kuk,Pop,sans-serif;color:#d8402a;animation:inkin .45s}
+.fixchips{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.fxc{display:inline-flex;align-items:center;gap:6px;font-size:clamp(18px,2vw,22px);min-height:48px;padding:4px 16px 4px 8px;border:3px solid var(--br);border-radius:999px;cursor:pointer}
+.fxc.used{opacity:.35;cursor:default}
+.banner em{font-style:normal;color:#ffe45c;font-size:1.18em;padding:0 .05em}
+@media (max-width:760px),(max-aspect-ratio:4/5){.fixp{font-size:clamp(16px,5cqi,21px);padding:22px 20px;transform:none}.fxc{font-size:17px;min-height:44px;padding:3px 12px 3px 6px}.five .fc{min-width:64px;padding:8px 8px 6px}.five .fc b{font-size:16px}}
+#s10.sc.fixing{bottom:calc(var(--bar) + var(--boxh) + 8px);left:calc(var(--chw) + 3vw);right:calc(var(--chw) + 3vw)}
 </style></head><body>
 <div id="app">
   <div id="back"></div><div id="veil"></div>
@@ -450,13 +482,17 @@ input[type=range]{width:100%;height:44px;accent-color:var(--blue);cursor:pointer
 
   <!-- 9 대면 -->
   <section class="sc" id="s9"><div class="in">
-    <div class="sign" id="sign"><div class="pole"></div><div class="h h1">다 날씨&nbsp;</div><div class="h h2">탓</div><div class="boom" id="boom"></div></div>
-    <div class="row"><span class="pop" style="font-size:20px">모은 단서</span><div class="gauge" id="gauge"></div></div>
+    <div class="sign" id="sign"><div class="pole"></div><div class="h h1"><span class="da">다</span>&nbsp;날씨&nbsp;</div><div class="h h2">탓</div><div class="boom" id="boom"></div></div>
+    <div class="row" id="gaugeRow"><span class="pop" style="font-size:20px">모은 단서</span><div class="gauge" id="gauge"></div></div>
+    <div class="five" id="five" hidden></div>
   </div></section>
 
   <!-- 10 커튼콜 -->
   <section class="sc wide" id="s10"><div class="in" style="justify-content:flex-start">
-    <div class="banner">날씨 외에도 사과밭을 바꾸는 요인이 있다</div>
+    <div class="fix10" id="fix10"><div class="paper fixp"><div>사과파이 가게 사장님께<br><br><span class="orig">날씨가 더워져</span><span class="redins" id="fixAdd"></span> 사과밭<s id="fixS">을 옮기게 됐어요</s><span class="redv" id="fixV" hidden>이 바뀌었어요</span>.<div class="sig">사과밭 농장주 드림</div></div></div>
+    <div class="fixchips" id="fixChips"></div></div>
+    <div class="end10" id="end10" hidden>
+    <div class="banner">사과는 날씨<em>만</em> 따라 움직이지 않았다</div>
     <div class="line castline" aria-hidden="true"><img src="img/chef1.webp" alt=""><img src="img/chef2.webp" alt=""><img src="img/chef3.webp" alt=""><img src="img/sun.webp" alt=""><img src="img/shopper.webp" alt=""><img src="img/worker.webp" alt=""><img src="img/plain.webp" alt=""><img src="img/city.webp" alt=""><img src="img/farmer.webp" alt=""></div>
     <div class="ending-note"><p>기온이 달라졌습니다. 수익성·일손·병·도시화 때문에 사과밭을 그만두거나 바꾼 사례도 확인했습니다. 각 요인이 전국의 분포를 얼마나 바꿨는지는 아직 알 수 없습니다.</p><p class="ending-question"><b>남은 질문</b> 경기·충청의 몫은 1975년 40칸에서 2026년 15칸으로 줄었습니다. 이 지역에서는 무엇이 작용했을까요?</p></div>
     <div class="row"><button class="btn" id="again">다시 보기</button></div>
@@ -464,6 +500,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--blue);cursor:pointer
      재배면적: 통계청 KOSIS 시도별 사과 재배면적(1975~2026년). '사과밭 한가운데'는 시도별 넓이로 계산한 값이라, 농부들이 실제로 옮겨 간 길은 아니에요. '100칸'은 전국 사과밭 넓이를 100으로 나눈 몫이에요. 각 지역의 칸 수는 반올림해 합계가 100과 다를 수 있어요.<br>
      기온: Open-Meteo ERA5 지역별 한 해 평균 기온(1971~2025년). 2026년 사과밭에는 2025년 기온을 대입했어요. 11.7℃ 선은 옛날과 지금을 비교하려고 정한 기준선이고, 사과 키우기에 알맞은 온도라는 뜻은 아니에요.<br>
     기사: <span id="refs"></span></p></details>
+    </div>
   </div></section>
 
   <div class="slot l" id="slotL"><img alt=""><svg id="band" viewBox="0 0 60 30" style="position:absolute;width:24%;left:58%;top:52%;transform:rotate(-20deg)"><rect x="2" y="4" width="56" height="22" rx="11" fill="#f6d5b0" stroke="#6b2f1f" stroke-width="2.5"/><rect x="22" y="4" width="16" height="22" fill="#fbe7cf" stroke="#6b2f1f" stroke-width="2"/></svg></div>
@@ -584,7 +621,7 @@ S[3]={act:'2막 · 북쪽으로 출발',bd:'road',L:'chef3',R:'chef2',enter(){
 S[6]={act:'4막 · 사과밭을 바꾼 다섯 요인',bd:'plain',R:'chef3',enter(){enter5()}};
 S[7]={act:'5막 · 강원은 줄었다 늘었다',bd:'gangwon',L:'chef1',R:'chef2',enter(){enterV()}};
 S[8]={act:'6막 · 경북 사과밭에서',bd:'orchard',L:'chef1',R:'farmer',enter(){enter8()}};
-S[9]={act:'커튼콜',bd:'spot',enter(){setCast(null,null);box.hidden=true;measure();enter9()}};
+S[9]={act:'에필로그 · 다시 파이 가게',bd:'shop',L:'chef2',R:'chef1',enter(){enter9();enterFix()}};
 
 /* 1 편지 */
 let fromEnv=false;const openEnv=()=>{if($('#env').classList.contains('open'))return;$('#env').classList.add('open');setTimeout(()=>{fromEnv=true;go(2,false,true);$('#env').classList.remove('open')},RM?0:450)};
@@ -727,15 +764,33 @@ $('#toMeet8').onclick=()=>{addFact('v');addFact('yanggu');go(8)};
 function enter8(){const ks=WIT.map(w=>w.k);
  $('#gauge').innerHTML=ks.map(k=>`<span class="dot${got.has(k)?' got':''}" style="${got.has(k)?'background:'+TINT[k]:''}">${got.has(k)?icon(k,30):'?'}</span>`).join('');
  $('#boom').innerHTML=ks.map(k=>`<span class="dot got" style="background:${TINT[k]}">${icon(k,30)}</span>`).join('');
- $('#sign').classList.remove('broke');const ok=ks.every(k=>got.has(k));
+ $('#sign').classList.remove('broke','drop');$('#sign').hidden=false;$('#gaugeRow').hidden=false;$('#five').hidden=true;const ok=ks.every(k=>got.has(k));
   say([['farmer','왔는가. 사과밭은 다 <b>날씨 탓</b>에 바뀐다니까!'],['chef1',ok?'우리가 모은 단서 다섯 장을 보세요!':'단서를 다 모아 올게요!']],()=>ask(ok?[['단서 다섯 장으로 발차기!','r',kick]]:[['증인 다시 만나기','r',()=>go(6)]]))}
 function kick(){const L=$('#slotL');L.classList.remove('kick');void L.offsetWidth;L.classList.add('kick');light('chef1');
- setTimeout(()=>{$('#sign').classList.add('broke');
-  $$('#boom .dot').forEach((d,i)=>{const a=-Math.PI*(.15+.7*i/4);const r=$('#sign').offsetWidth*.62;d.style.transform=`translate(${Math.cos(a)*r}px,${Math.sin(a)*r*.7}px)`});
-   say([['chef1','어딜 날씨 탓<b>만</b> 해요!!',{shout:'어딜 날씨<br>탓<span style="font-size:1.3em">만</span> 해요!!'}],['farmer','아이고… 다른 사정도 살펴봐야겠구나.'],['chef1','사과는 <b>날씨만</b> 따라 움직이지 않았어요!',{big:1}],['nar','우리가 본 사례는 다른 이유들이 실제로 작동하는 모습을 보여 줘요. 하지만 전국의 변화에 각각 얼마나 영향을 줬는지는 아직 몰라요.']],()=>ask([['결론 보기','',()=>go(9)]]))},RM?0:260)}
+ setTimeout(()=>{$('#sign').classList.add('drop');
+   say([['chef1','어딜 날씨 탓<b class="rd">만</b> 해요!!',{shout:'어딜 날씨탓만 해요!!'}],
+    ['farmer','아이고… 날씨 <b>하나</b>로 다 설명하려 했구나.',{fn:showFive}],
+    ['nar','날씨도 이유 중 <b>하나</b>예요. 하지만 하나뿐은 아니었어요.'],
+    ['nar','우리가 본 사례는 다른 이유들이 실제로 작동하는 모습을 보여 줘요. 하지만 전국의 변화에 각각 얼마나 영향을 줬는지는 아직 몰라요.']],
+    ()=>ask([['파이 가게로 돌아가기','r',()=>go(9)]]))},RM?0:260)}
+function showFive(){const f=$('#five');if(!f.hidden)return;$('#sign').hidden=true;$('#gaugeRow').hidden=true;
+ f.innerHTML=WIT.map((w,i)=>`<span class="fc${w.k==='날씨'?' one':''}" style="--d:${(i*.12).toFixed(2)}s;background:${TINT[w.k]}">${icon(w.k,38)}<b>${w.label||w.k}</b></span>`).join('')+'<p class="fcap">날씨는 다섯 단서 중 <b class="rd">하나</b></p>';f.hidden=false}
 
 /* 9 맺음말 */
 function enter9(){$('#refs').innerHTML=Object.keys(SRC).map(lk).join(' · ')}
+const FIXK=WIT.filter(w=>w.k!=='날씨');
+function enterFix(){$('#s10').classList.add('fixing');$('#fix10').hidden=false;$('#end10').hidden=true;$('#fixS').classList.remove('strike');$('#fixV').hidden=true;
+ $('#fixAdd').innerHTML=' 그리고 '+FIXK.map(w=>`<i class="blank" data-k="${w.k}">?</i>`).join('·')+' 때문에도';
+ $('#fixChips').innerHTML=FIXK.map(w=>`<button class="chip fxc" data-k="${w.k}" style="background:${TINT[w.k]}">${icon(w.k,30)}${w.label||w.k}</button>`).join('');
+ $$('#fixChips .fxc').forEach(b=>b.onclick=()=>fillFix(b));
+ say([['chef2','파이 가게로 돌아왔다! 농장주 할아버지 편지, 다시 볼까?'],['chef1','틀린 데를 <b class="rd">빨간 펜</b>으로 고쳐 주자!']],()=>note('nar','단서를 눌러 편지의 <b class="rd">빈칸</b>을 채워 보세요.'))}
+function fillFix(b){if(b.disabled)return;const k=b.dataset.k,w=WIT.find(x=>x.k===k);b.disabled=true;b.classList.add('used');
+ const s=$(`#fixAdd .blank[data-k="${k}"]`);s.textContent=w.label||w.k;s.classList.add('on');
+ if($$('#fixAdd .blank:not(.on)').length)return;
+ setTimeout(()=>{$('#fixS').classList.add('strike');setTimeout(()=>{$('#fixV').hidden=false;
+  say([['nar','<b>날씨</b>는 지우지 않았어요. 다른 이유를 <b>더했을</b> 뿐이에요.'],
+   ['chef1','사과는 날씨<b class="rd">만</b> 따라 움직이지 않았어!',{shout:'날씨만이 아니야!'}]],()=>ask([['커튼콜 보기','r',showEnd]]))},RM?0:650)},RM?0:350)}
+function showEnd(){$('#s10').classList.remove('fixing');$('#act').textContent='커튼콜';setBack('spot');setCast(null,null);$('#fix10').hidden=true;$('#end10').hidden=false;box.hidden=true;acts.innerHTML='';measure();SC[cur].scrollTop=0}
 
 /* ── 무대 진행: 커튼이 촥 닫혔다 열린다 ── */
 const SC=$$('.sc'),N=SC.length;let cur=-1,hist=[];
