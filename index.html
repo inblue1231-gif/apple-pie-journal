@@ -63,12 +63,12 @@ h2{font-family:Pop;font-weight:400;font-size:clamp(24px,3vw,42px);line-height:1.
 .hint{font-size:clamp(18px,1.5vw,21px);opacity:.85;text-align:center;margin:0}
 .n{font-family:Pop;white-space:nowrap}.bl{color:var(--blue)}.rd{color:var(--red)}
 /* 바닥 막대 */
-.bar{position:absolute;left:0;right:0;bottom:0;height:var(--bar);z-index:6;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 max(3vw,12px);pointer-events:none}
+.bar{position:absolute;left:0;right:0;bottom:0;height:var(--bar);z-index:6;display:flex;align-items:center;justify-content:center;gap:10px;padding:0 max(3vw,12px);pointer-events:none}
 .bar>*{pointer-events:auto}
 .nb{display:flex;align-items:center;gap:8px;font-family:Pop;font-size:19px;color:var(--br);background:#fff;border:3px solid var(--br);border-radius:30px;min-height:46px;padding:4px 16px 4px 6px;cursor:pointer}
 .nb i{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:var(--red);color:#fff;font-style:normal;font-size:18px}
 .nb.bump{animation:bump .5s}@keyframes bump{40%{transform:scale(1.14)}}
-.dots{display:flex;gap:7px}.dots b{width:11px;height:11px;border-radius:50%;background:#fff;border:2.5px solid var(--br);opacity:.5}.dots b.on{background:var(--red);opacity:1}
+.dots{display:flex;gap:7px}.dots b{width:11px;height:11px;border-radius:50%;background:#fff;border:2.5px solid var(--br);opacity:.5}.dots b.on{background:var(--red);opacity:1}.bar .back{position:absolute;right:max(3vw,12px)}
 .back{font-family:Pop;font-size:19px;background:#fff;border:3px solid var(--br);border-radius:30px;min-height:46px;padding:4px 14px;color:var(--br);cursor:pointer}
 /* 커튼 (보내 준 1번 시안): 장면이 바뀔 때 촥 닫혔다 열린다 */
 .drape{position:absolute;top:0;bottom:0;width:52%;z-index:7;pointer-events:none;transition:transform .38s cubic-bezier(.6,0,.3,1)}
@@ -198,28 +198,6 @@ input[type=range]{width:100%;height:44px;accent-color:var(--blue);cursor:pointer
 .wcard{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);z-index:40;pointer-events:none}
 .wcard .card{pointer-events:auto}
 .wcard.fly .card{animation:totray .45s ease-in forwards}@keyframes totray{to{transform:translateY(-48vh) scale(.15);opacity:0}}
-/* 증언은 한 장씩 읽고 수첩에 넣는다 */
-#evidence{width:min(600px,calc(100vw - 28px));max-height:min(88svh,780px);padding:0;border:3px solid var(--br);border-radius:26px;background:#fffdf0;color:var(--br);box-shadow:0 18px 0 #c49b76,0 24px 45px #4b251d55;overflow:auto;--ev-accent:#ec644a}
-#evidence[data-topic="날씨"]{--ev-accent:#3678bd}#evidence[data-topic="사과값"]{--ev-accent:#a9651c}#evidence[data-topic="일손"]{--ev-accent:#547d49}#evidence[data-topic="병"]{--ev-accent:#a64233}#evidence[data-topic="도시"]{--ev-accent:#596676}
-#evidence::backdrop{background:rgba(42,29,17,.67)}
-.evidence-sheet{padding:clamp(18px,3vw,30px);display:flex;flex-direction:column;gap:10px}
-.ev-top{display:flex;align-items:center;justify-content:space-between;gap:12px;font:19px Pop;color:var(--red)}
-.ev-close{border:2px solid var(--br);border-radius:20px;background:#fff;padding:4px 12px;font:17px Pop;color:var(--br);cursor:pointer}
-.ev-steps{display:flex;gap:7px;justify-content:center}.ev-steps i{height:8px;flex:1;max-width:64px;border-radius:10px;background:#e9ddbf}.ev-steps i.on{background:var(--red)}
-.ev-voice-label{font-size:13px;font-weight:800;letter-spacing:.02em;color:#806e62;margin-top:7px}
-.ev-quote{font:clamp(28px,5vw,42px)/1.28 Pop,sans-serif;color:var(--ev-accent);margin:0 0 6px;padding:0 0 10px;border-bottom:4px solid var(--ev-accent);word-break:keep-all;text-wrap:balance}
-.ev-fact-label{font-size:13px;font-weight:800;color:#806e62;letter-spacing:.04em;margin-top:4px}
-.ev-art{height:clamp(90px,16svh,140px);border-radius:18px;background:#f5eccd;display:flex;align-items:center;justify-content:center;overflow:hidden}
-.ev-art svg{display:block;max-width:100%;max-height:100%}
-.ev-art .ev-icon{width:92px;height:92px;border-radius:50%;background:var(--tint);display:grid;place-items:center}.ev-art .ev-icon svg{width:66px;height:66px}
-#evidence h3{font:clamp(19px,2.2vw,24px)/1.3 Pop;margin:2px 0 0;color:var(--br)}
-.ev-text{font-size:clamp(16px,1.8vw,19px);line-height:1.5;margin:0}
-.ev-boundary{border-left:4px solid #a4c96a;background:#eff5d9;border-radius:8px;padding:8px 10px;font-size:14px;line-height:1.4}
-.ev-boundary b{display:block;font-family:Pop;font-size:16px}
-.ev-source{font-size:13px;line-height:1.4;color:#765e50}.ev-source:empty{display:none}
-.ev-actions{display:flex;justify-content:space-between;gap:10px;border-top:2px solid #e5d4b5;padding-top:14px}
-.ev-actions button{border:2px solid var(--br);border-radius:24px;background:#fff;color:var(--br);font:19px Pop;min-height:46px;padding:5px 18px;cursor:pointer}
-.ev-actions button:last-child{background:var(--red);border-color:var(--red);color:#fff}.ev-actions button:disabled{opacity:.35;cursor:default}
 .news{width:min(860px,100%);background:#fffdf2;border:18px solid transparent;border-image:url(img/paper9.webp) 36 fill / 18px round;padding:6px clamp(12px,2.4vw,28px) 12px;transform:rotate(-.6deg);animation:rise .5s ease-out}
 .mast{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;border-bottom:4px double var(--br);padding-bottom:4px}
 .mast span{font-family:Pop,sans-serif;font-size:clamp(28px,3vw,42px);color:var(--red)}.mast small{font-size:18px}
@@ -227,7 +205,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--blue);cursor:pointer
 .hl b{font-weight:400;font-variant-numeric:tabular-nums}
 .ncols{display:flex;gap:clamp(12px,2.4vw,28px);align-items:flex-start;border-top:2px solid var(--br);padding-top:10px}
 .nmap{position:relative;flex:none}.nmap .map{width:clamp(190px,min(26vw,calc((100svh - var(--vh) - var(--bar) - var(--boxh) - 270px)*.84)),330px)}
-.nyr{position:absolute;left:0;top:0;font-family:Pop,sans-serif;font-size:20px;line-height:1.2;color:var(--blue);background:#fffdf2;border:2px solid var(--blue);border-radius:12px;padding:1px 8px}@media (max-width:760px),(max-aspect-ratio:4/5){.nyr{font-size:16px;padding:0 6px}}
+.nyr{position:absolute;left:0;top:0;font-family:Pop,sans-serif;font-size:clamp(30px,3vw,44px);color:var(--blue);background:#fffdf2;border-radius:10px;padding:0 6px}
 .ntext{flex:1;border-left:2px solid #d9c8a8;padding-left:clamp(10px,2vw,22px);font-size:clamp(18px,1.4vw,21px);line-height:1.65}
 .ntext p{margin:0 0 10px}.ntext b{font-weight:800}.ncap{font-size:18px;opacity:.75}
 .vc{position:relative;margin:6px 0 4px}.vc svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
@@ -277,6 +255,8 @@ input[type=range]{width:100%;height:44px;accent-color:var(--blue);cursor:pointer
 .line img{height:clamp(60px,14vh,150px);margin:0 -.6vw}
 .sum2{width:min(780px,100%)}
 .sum2 h3{font-family:Pop;font-weight:400;font-size:26px;margin:0 0 10px;text-align:center}
+.ending-note{width:min(720px,calc(100% - 20px));background:#fffdf0;border:2px solid var(--br);border-radius:18px;padding:clamp(18px,3vw,30px);box-sizing:border-box;font-size:clamp(18px,2vw,24px);line-height:1.55}
+.ending-note p{margin:0}.ending-question{margin-top:16px!important;padding-top:14px;border-top:2px solid #e2d2b7;font-size:clamp(16px,1.7vw,19px)}.ending-question b{font-family:Pop;color:var(--red);margin-right:8px}
 .notebook{position:relative;padding:20px 24px 20px 48px;background:#fffdf0;overflow:hidden}
 .notebook:before{content:'';position:absolute;left:25px;top:0;bottom:0;border-left:2px solid #e9b9a3}
 .notebook:after{content:'';position:absolute;left:14px;top:42px;width:22px;height:calc(100% - 76px);background:radial-gradient(circle at center,#fff 0 5px,var(--br) 5.5px 7px,transparent 7.5px) center top/22px 46px repeat-y;pointer-events:none}
@@ -331,18 +311,16 @@ input[type=range]{width:100%;height:44px;accent-color:var(--blue);cursor:pointer
 /* Editorial hierarchy and compact stage layouts */
 .news .mast span{font-size:clamp(21px,2vw,28px)}.news .mast small{font-size:13px}.news .hl{font-size:clamp(26px,3vw,38px);margin:10px 0}.news .timeline{margin:10px 0 14px}.news .ncols{align-items:center}.news .ntext{line-height:1.4}.news .ncap{font-size:13px;line-height:1.4}.news .map{max-height:min(36svh,380px)}
 .field-instruction{position:absolute;top:68px;left:50%;transform:translateX(-50%);margin:0;font-family:Pop;font-size:clamp(15px,2vw,20px);white-space:nowrap;color:var(--br);z-index:3;background:#fff9;padding:3px 10px;border-radius:20px}
-#evidence{display:flex;flex-direction:column}#evidence:not([open]){display:none}#evidence .evidence-sheet{min-height:0;overflow-y:auto;gap:7px}.ev-quote{font-size:clamp(26px,5vw,38px);margin:0;padding-bottom:7px}.ev-art{height:clamp(78px,12svh,115px)}.ev-text{font-size:clamp(15px,1.6vw,18px)}.ev-boundary{font-size:13px}.ev-boundary b{font-size:13px}.ev-actions{position:sticky;bottom:-1px;background:#fffdf0;margin:0 -4px -4px;padding:12px 4px 4px;z-index:2}
 .beat7{display:flex;flex-direction:column;align-items:center;gap:12px;width:min(900px,100%)}.beat7[hidden]{display:none}.beat7 .panel{max-width:100%}#movement7 .map{width:clamp(210px,28vw,350px);max-height:48svh}#movement7 .leg{justify-content:center;font-size:15px}#share7 .bars{width:min(620px,92vw)}#share7 .fieldnote{max-width:620px;font-size:clamp(16px,1.5vw,20px)}#share7 .leg{justify-content:center;font-size:15px}
 .trend7{display:flex;justify-content:space-between;gap:8px 20px;width:min(580px,100%);font-family:Pop;font-size:clamp(17px,2vw,24px);text-align:center}.trend7 span{flex:1}.movement-result{margin:0;text-align:center;font-size:clamp(18px,1.8vw,23px);line-height:1.35}.movement-result b{font-family:Pop;color:var(--red)}
 .trajectory7{width:min(580px,100%);padding:5px 12px 3px;border:2px solid #e1d0b4;border-radius:14px;background:#fffdf0}.trajectory7 .cap{font:16px Pop;color:var(--br)}.trajectory7 svg{display:block;width:100%;height:72px}.trajectory7 .ends{display:flex;justify-content:space-between;font-size:13px;color:var(--br)}
-#s8 .vgrid{display:flex;flex-direction:column;gap:8px;width:min(640px,100%)}#s8 .v-main{width:100%}#s8 .v-main .vl{height:min(20svh,170px)}#s8 .v3 b{font-size:clamp(21px,3vw,30px)}#s8 .v-secondary{border-top:2px solid #dbc7a0;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 10px;color:var(--blue);font-weight:700}#s8 .v-secondary svg{width:130px;height:38px}#s8 .v-secondary small{font-size:13px;color:var(--br);width:100%}#s8 .gw-case{max-width:640px;margin:0;font-size:14px;line-height:1.4;color:#72584a}#s8 .gw-case a{white-space:nowrap}
+#s8 .vgrid{display:flex;flex-direction:column;gap:8px;width:min(640px,100%)}#s8 .v-main{width:100%}#s8 .v-main .vl{height:auto;max-height:min(25svh,220px)}#s8 .v3 b{font-size:clamp(21px,3vw,30px)}#s8 .v-source{margin:2px 0 0;font-size:13px;color:#72584a}#s8 .v-secondary{border-top:2px solid #dbc7a0;padding-top:7px;display:flex;flex-direction:column;gap:2px;color:var(--blue);font-weight:700}#s8 .v-secondary small{font-size:13px;color:var(--br)}#s8 .gw-case{max-width:640px;margin:0;font-size:14px;line-height:1.4;color:#72584a}#s8 .gw-case a{white-space:nowrap}
 #s10 .banner{font-size:clamp(20px,3vw,36px);margin-bottom:8px}#s10 .bookpage{min-height:200px}#s10 .bookpage p{font-size:clamp(24px,2.7vw,34px);line-height:1.45;font-weight:700}#s10 .bookpage .src{font-size:14px;font-weight:400}.methods{width:min(820px,94%);margin:12px auto 25px;font-size:15px}.methods summary{cursor:pointer;font-family:Pop;font-size:18px}.methods .note{font-size:14px;line-height:1.5}
 #s10 .castline{width:min(760px,100%);height:clamp(58px,11svh,110px);gap:0;overflow:hidden}#s10 .castline img{height:100%;width:auto;max-width:11%;min-width:0;object-fit:contain;margin:0 -1px;flex-shrink:1}
 @media (max-width:760px),(max-aspect-ratio:4/5){
  #burstT{font-size:clamp(24px,7vw,34px);-webkit-text-stroke:6px #fff}
  #s5.sc{bottom:calc(var(--bar) + var(--boxh) + 8px)}#s5 .field{--wh:clamp(72px,min(10svh,21vw),112px)}#s5 .wd img{animation:none}#s5 .slot{display:none}.field-instruction{top:65px;font-size:15px}
  .news{border-width:12px;padding:3px 9px 8px}.news .mast{flex-wrap:nowrap}.news .mast span{font-size:23px}.news .mast small{font-size:11px}.news .hl{font-size:26px}.news .ncols{gap:6px}.news .nmap .map{width:min(48vw,190px);max-height:32svh}.news .ntext{border:0;padding:0;text-align:center;font-size:16px}.news .ncap{font-size:12px}.news .timeline{margin:7px 0}.news #replay{font-size:15px;min-height:42px}
- #evidence{max-height:calc(100svh - 24px)}#evidence .evidence-sheet{padding:14px 16px}.ev-top{font-size:16px}.ev-quote{font-size:clamp(24px,6vw,31px)}.ev-art{height:80px}#evidence h3{font-size:19px}.ev-text{font-size:16px}.ev-voice-label,.ev-fact-label,.ev-source{font-size:13px}
  #s7.sc,#s8.sc{bottom:calc(var(--bar) + var(--boxh) + 8px)}#s7 .in,#s8 .in{gap:10px}#s7 h2,#s8 h2{font-size:clamp(22px,6vw,29px)}#movement7 .map{width:min(58vw,240px);max-height:35svh}#movement7 .leg{font-size:12px;gap:6px}#share7 .br{font-size:15px;grid-template-columns:5em 1fr}#share7 .br .v{font-size:14px}#share7 .br .tk{height:29px}#share7 .fieldnote{font-size:16px}#s7 .btn,#s8 .btn{font-size:19px;min-height:48px}
  .trend7{font-size:clamp(14px,3.6vw,18px);gap:6px}.movement-result{font-size:16px}
  .trajectory7{padding:3px 9px}.trajectory7 .cap{font-size:14px}.trajectory7 svg{height:53px}.trajectory7 .ends{font-size:12px}
@@ -351,6 +329,26 @@ input[type=range]{width:100%;height:44px;accent-color:var(--blue);cursor:pointer
 }
 
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* 독립된 취재 페이지 */
+.report-page[hidden]{display:none!important}
+.report-page{position:fixed;inset:0;z-index:1000;background:#f7efd6;color:#512c20;display:flex;flex-direction:column;overflow:hidden;--report-accent:#d85f43}
+.report-page[data-topic="날씨"]{--report-accent:#3475aa}.report-page[data-topic="사과값"]{--report-accent:#9a6526}.report-page[data-topic="일손"]{--report-accent:#5b7c46}.report-page[data-topic="병"]{--report-accent:#aa493a}.report-page[data-topic="도시"]{--report-accent:#637386}
+.report-bar{flex:none;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px max(20px,calc((100vw - 960px)/2));border-bottom:2px solid #d6bd97;background:#fff9e9;font:16px Pop,sans-serif}
+.report-bar button{border:0;background:none;padding:8px 0;color:#663627;font:inherit;cursor:pointer}.report-bar button:hover{text-decoration:underline}.report-bar span:nth-child(2){color:#7b5a40}.report-bar span:last-child{color:var(--report-accent)}
+.report-scroll{min-height:0;flex:1;overflow-y:auto;overscroll-behavior:contain;scroll-behavior:smooth}
+.report-scroll:focus{outline:none}
+.report-paper{width:min(820px,calc(100% - 40px));margin:28px auto 0;padding:clamp(24px,5vw,64px);box-sizing:border-box;background:#fffdf2;box-shadow:0 7px 0 #d7b998;border:2px solid #7a4630;border-radius:8px}
+.report-eyebrow{font:18px Pop;color:var(--report-accent);display:flex;align-items:center;gap:10px}.report-eyebrow svg{flex:none}
+.report-paper h1{font:clamp(34px,5.7vw,62px)/1.15 Pop,sans-serif;margin:18px 0 20px;letter-spacing:-.035em;word-break:keep-all;text-wrap:balance}
+.report-deck{font-size:clamp(19px,2.5vw,25px);line-height:1.5;margin:0 0 26px;color:#674132;max-width:640px}
+.report-stat{display:block;padding:23px 0 18px;margin:0 0 34px;border-top:5px solid var(--report-accent);border-bottom:1px solid #d9c8a8}
+.report-stat strong{display:block;margin-bottom:8px;font:clamp(38px,6vw,66px)/1 Pop;color:var(--report-accent);white-space:nowrap}
+.report-stat span{display:block;font-size:16px;line-height:1.4}
+.report-block{padding:0 0 22px;margin:0 0 28px;border-bottom:1px solid #e5d9c2}.report-block h2{font:clamp(24px,3vw,32px)/1.3 Pop;color:#593225;margin:0 0 10px}.report-block p{font-size:clamp(17px,1.75vw,19px);line-height:1.75;margin:0 0 13px}.report-block a,.report-method a{color:#246ca8;text-underline-offset:3px;font-size:.85em}
+.report-method{background:#edf3dc;border-left:5px solid #9dbd69;padding:16px 18px;margin-top:6px;font-size:15px;line-height:1.65}.report-method b{display:block;font:18px Pop;margin-bottom:4px}.report-method p{margin:0}
+.report-next{margin-top:32px;font-size:16px;line-height:1.6;color:#705445}.report-next b{color:var(--report-accent)}
+.report-foot{width:min(820px,calc(100% - 40px));box-sizing:border-box;margin:0 auto;padding:24px 0 48px;display:flex;justify-content:flex-end}.report-foot button{border:2px solid #7a3c2c;border-radius:30px;padding:12px 23px;background:#ed664d;color:white;font:21px Pop;cursor:pointer;box-shadow:0 4px 0 #ab7552}.report-foot button:hover{transform:translateY(-2px)}
+@media(max-width:640px){.report-bar{padding:8px 16px;font-size:13px;gap:4px}.report-bar span:nth-child(2){display:none}.report-paper{width:calc(100% - 24px);margin:12px auto 0;padding:25px 21px;border-radius:6px}.report-paper h1{margin:12px 0 15px}.report-deck{margin-bottom:20px}.report-stat{display:block;padding:18px 0 16px;margin-bottom:27px}.report-stat strong{display:block;margin-bottom:5px;font-size:clamp(36px,10vw,52px)}.report-stat span{font-size:15px}.report-block{margin-bottom:23px}.report-block p{font-size:17px;line-height:1.7}.report-method{font-size:14px}.report-foot{width:calc(100% - 24px);padding:20px 0 32px}.report-foot button{width:100%;min-height:52px}}
 
 /* ── 한 화면에 들어오게 (교체본 위에 다시 적용) ── */
 @media (min-width:761px) and (min-aspect-ratio:4/5){
@@ -382,14 +380,6 @@ input[type=range]{width:100%;height:44px;accent-color:var(--blue);cursor:pointer
   #s3 .map{width:min(46vw,200px)!important}
   #s4 .nmap .map{width:min(48vw,210px)!important;max-height:none}
 }
-.ev-close{font-size:18px}.ev-voice-label,.ev-fact-label,.ev-source{font-size:18px}.ev-text{font-size:18px}
-@media (max-width:760px),(max-aspect-ratio:4/5){.ev-close{font-size:17px}.ev-voice-label,.ev-fact-label,.ev-source{font-size:15px}.ev-text{font-size:16px}.ev-top{font-size:16px}}
-@media (max-width:760px),(max-aspect-ratio:4/5){#movement7 .trend7{font-size:17px;gap:4px 10px}#movement7 .map{max-height:31svh}#movement7 .leg{row-gap:2px}}
-.ev-art{background:#fffefa;border:2.5px dashed #c9bba5;gap:clamp(8px,2vw,22px);padding:4px 14px}.ev-art svg.dd{height:100%;width:auto;flex:none;max-width:52%}.ev-mark{font-size:clamp(18px,2.2vw,28px);color:var(--br);line-height:1.25;text-align:left;text-wrap:balance;word-break:keep-all}
-@media (max-width:760px),(max-aspect-ratio:4/5){.ev-mark{font-size:17px}.ev-art{padding:2px 10px}}
-@media (min-width:761px) and (min-aspect-ratio:4/5){.ev-art{height:clamp(96px,15svh,150px)}}
-#s8 .v-main .vl{height:auto;max-height:none}#s8 .vh small{font-size:.75em;color:#8a6d55}#s8 .v3 span{display:flex;flex-direction:column;align-items:center}#s8 .v3 i{font-style:normal;font-size:18px;color:#6b4a35}#s8 .vnote{margin:2px 0 0;font-size:16px;color:#8a6d55;text-align:center}#s8 .v-secondary svg{width:100%;height:auto;max-height:none}#s8 .v-secondary small{font-size:16px}
-@media (max-width:760px),(max-aspect-ratio:4/5){#s8 .v-main .vl{max-height:none}#s8 .v3 i{font-size:15px}#s8 .vnote,#s8 .v-secondary small{font-size:15px}}
 </style></head><body>
 <div id="app">
   <div id="back"></div><div id="veil"></div>
@@ -432,17 +422,17 @@ input[type=range]{width:100%;height:44px;accent-color:var(--blue);cursor:pointer
   <!-- 7 반전 -->
   <section class="sc" id="s7"><div class="in">
     <div id="movement7" class="beat7"><h2>사과밭도 북쪽으로 갔을까?</h2>
-      <div class="panel"><svg class="map" id="map7" viewBox="-66 -4 462 540" role="img" aria-label="기온 기준선과 사과밭 면적 중심의 이동 지도"></svg>
-        <div class="leg"><span><i style="background:var(--blue)"></i>11.7℃ 기준선</span><span><i style="background:var(--red)"></i>사과밭 면적 중심선</span><span><i style="background:repeating-linear-gradient(90deg,#8a6a55 0 6px,transparent 6px 11px);height:4px"></i>1975년 출발선</span></div></div>
+      <div class="panel"><svg class="map" id="map7" viewBox="-66 -4 462 540" role="img" aria-label="11.7℃ 기온 기준선과 사과밭 면적 중심 위도를 각각 가로선으로 표시한 지도"></svg>
+        <div class="leg"><span><i style="background:var(--blue)"></i>11.7℃ 기준선</span><span><i style="background:var(--red)"></i>사과밭 중심 위도</span></div></div>
       <div class="trend7" aria-live="off"><span class="bl" id="trendTemp">기온선 · 기준점</span><span class="rd" id="trendOrchard">사과밭 · 기준점</span></div>
       <div class="trajectory7"><span class="cap">사과밭 중심의 52년 경로</span><svg id="trajectory7" viewBox="0 0 520 70" role="img" aria-label="1975년부터 2026년까지 사과밭 면적 중심은 전체적으로 남쪽으로 이동했습니다"></svg><div class="ends"><span>1975</span><span>2026</span></div></div>
       <div class="timeline"><label for="year7">사과밭 연도 <strong id="year7Label">1975년</strong></label><input type="range" id="year7" min="0" max="51" value="0" aria-label="사과밭 면적 비교 연도 선택"><div class="ends"><span>1975</span><span>2026</span></div></div>
-      <p class="hint">2026년 사과밭에는 2025년 기온을 대입했습니다.</p><p class="movement-result" id="result7" hidden>기온선은 북쪽, 사과밭 중심은 남쪽.<br><b>날씨만으로는 설명되지 않아요.</b></p><button class="btn r" id="toShare7" hidden>지금 분포 보기 ▶</button>
+      <p class="hint">사과밭 중심선은 면적 가중 중심의 위도만 표시 · 2026년 면적에는 2025년 기온 적용</p><p class="movement-result" id="result7" hidden>기온선은 북쪽, 사과밭 중심은 남쪽.<br><b>두 움직임은 달랐습니다.</b></p><button class="btn r" id="toShare7" hidden>지금 분포 보기 ▶</button>
     </div>
     <div id="share7" class="beat7" hidden><h2>경북·대구 61칸</h2><p class="hint">전국 사과밭 넓이를 100칸으로 나눈 비중</p><div class="panel bars" id="bars"></div>
       <div class="leg"><span><i style="background:repeating-linear-gradient(135deg,#e7dcc3 0 6px,#f6efdc 6px 12px);border:2px dashed var(--br)"></i>1975년</span><span><i style="background:var(--red)"></i><span id="shareYear">2026년</span></span></div>
       <div class="fieldnote" id="shareReveal"><b>비중이 커졌어도 실제 밭은 줄었습니다.</b><br>대구·경북 면적은 1993년 36,021ha에서 2023년 20,151ha로 감소했습니다.<small class="src"><a href="https://rda.go.kr/board/board.do?boardId=farmprmninfo&amp;dataNo=100000790196&amp;mode=updateCnt&amp;prgId=day_farmprmninfoEntry" target="_blank" rel="noopener">농촌진흥청, 2023</a> · 비교 기간 다름</small></div>
-      <button class="btn r" id="toWitness7">왜 달랐을까? 증언 듣기 ▶</button></div>
+      <button class="btn r" id="toWitness7">날씨 밖의 요인 살펴보기 ▶</button></div>
   </div></section>
 
   <!-- 5 증인: 돌아다니는 사과를 눌러 단서 모으기 -->
@@ -451,7 +441,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--blue);cursor:pointer
   <!-- 8 강원 V -->
   <section class="sc" id="s8"><div class="in">
     <div id="gangwonChart" class="beat7"><h2>강원 사과밭은 쭉 늘었을까?</h2>
-      <div class="panel vgrid" id="vchart" role="img" aria-label="강원 사과밭 넓이는 줄었다가 다시 늘었고 춘천 기온은 올랐습니다"></div>
+      <div class="panel vgrid" id="vchart" aria-label="강원 사과밭 넓이와 춘천 기온 비교"></div>
       <p class="gw-case">한 농부의 사례 · 영천에서 사과를 키우던 박현수 씨도 2020년 양구에 나무를 심었습니다. <a href="https://dgmbc.com/NewsArticle/616883" target="_blank" rel="noopener">대구MBC, 2024</a></p>
       <button class="btn r" id="toMeet8">날씨 탓이라는 말에 답하기 ▶</button></div>
   </div></section>
@@ -464,14 +454,10 @@ input[type=range]{width:100%;height:44px;accent-color:var(--blue);cursor:pointer
 
   <!-- 10 커튼콜 -->
   <section class="sc wide" id="s10"><div class="in" style="justify-content:flex-start">
-    <div class="banner">날씨만으로는 설명이 끝나지 않는다</div>
+    <div class="banner">날씨 외에도 사과밭을 바꾸는 요인이 있다</div>
     <div class="line castline" aria-hidden="true"><img src="img/chef1.webp" alt=""><img src="img/chef2.webp" alt=""><img src="img/chef3.webp" alt=""><img src="img/sun.webp" alt=""><img src="img/shopper.webp" alt=""><img src="img/worker.webp" alt=""><img src="img/plain.webp" alt=""><img src="img/city.webp" alt=""><img src="img/farmer.webp" alt=""></div>
-    <div class="panel sum2 notebook" aria-label="탐험 수첩">
-      <div class="bookhead"><h3>탐험 수첩</h3><span class="bookcount" id="pageCount"></span></div>
-      <div class="bookpage" id="pageBody" aria-live="polite"></div>
-      <div class="bookcontrols"><button id="notePrev" type="button">◀ 이전 장</button><button id="noteNext" type="button">다음 장 ▶</button></div>
-    </div>
-    <div class="row"><button class="btn" id="again">다시 보기</button><a class="btn b" href="https://claude.ai/artifact/HruyBZsKYH7HaNVfm9HmeW" target="_blank" rel="noopener">1편 탐험일지</a></div>
+    <div class="ending-note"><p>기온이 달라졌습니다. 수익성·일손·병·도시화 때문에 사과밭을 그만두거나 바꾼 사례도 확인했습니다. 각 요인이 전국의 분포를 얼마나 바꿨는지는 아직 알 수 없습니다.</p><p class="ending-question"><b>남은 질문</b> 경기·충청의 몫은 1975년 40칸에서 2026년 15칸으로 줄었습니다. 이 지역에서는 무엇이 작용했을까요?</p></div>
+    <div class="row"><button class="btn" id="again">다시 보기</button></div>
      <details class="methods"><summary>조사 방법과 출처</summary><p class="note">각 요인이 전국 재배지 변화에 기여한 비중은 계산하지 않았습니다.<br>
      재배면적: 통계청 KOSIS 시도별 사과 재배면적(1975~2026년). '사과밭 한가운데'는 시도별 넓이로 계산한 값이라, 농부들이 실제로 옮겨 간 길은 아니에요. '100칸'은 전국 사과밭 넓이를 100으로 나눈 몫이에요. 각 지역의 칸 수는 반올림해 합계가 100과 다를 수 있어요.<br>
      기온: Open-Meteo ERA5 지역별 한 해 평균 기온(1971~2025년). 2026년 사과밭에는 2025년 기온을 대입했어요. 11.7℃ 선은 옛날과 지금을 비교하려고 정한 기준선이고, 사과 키우기에 알맞은 온도라는 뜻은 아니에요.<br>
@@ -482,7 +468,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--blue);cursor:pointer
   <div class="slot r" id="slotR"><img alt=""></div>
   <div class="box" id="box" hidden aria-live="polite"><span class="nm" id="nm"></span><div class="say" id="say"></div><div class="acts" id="acts"></div><span class="nxt" aria-hidden="true">눌러서 계속 ▼</span></div>
 
-  <nav class="bar"><button class="nb" id="nbtn"><i id="ncount">0</i>탐험 수첩</button><div class="dots" id="dots"></div><button class="back" id="prev">◀ 이전</button></nav>
+  <nav class="bar"><div class="dots" id="dots" aria-label="진행 단계"></div><button class="back" id="prev">◀ 이전</button></nav>
   <div class="drape l" aria-hidden="true"><svg viewBox="0 0 600 1000" preserveAspectRatio="none"><defs><linearGradient id="fold" x1="0" x2="1"><stop offset="0" stop-color="#9acb7a"/><stop offset=".45" stop-color="#c2e5a2"/><stop offset="1" stop-color="#94c473"/></linearGradient><pattern id="folds" width="100" height="1000" patternUnits="userSpaceOnUse"><rect width="100" height="1000" fill="url(#fold)"/></pattern></defs><rect width="600" height="1000" fill="url(#folds)"/><path d="M600 0 V1000" stroke="#fff" stroke-width="10"/><path d="M0 975 Q50 1000 100 975 T200 975 T300 975 T400 975 T500 975 T600 975 V1000 H0Z" fill="#94c477"/></svg></div>
   <div class="drape r" aria-hidden="true"><svg viewBox="0 0 600 1000" preserveAspectRatio="none" style="transform:scaleX(-1)"><rect width="600" height="1000" fill="url(#folds)"/><path d="M600 0 V1000" stroke="#fff" stroke-width="10"/><path d="M0 975 Q50 1000 100 975 T200 975 T300 975 T400 975 T500 975 T600 975 V1000 H0Z" fill="#94c477"/></svg></div>
   <div id="lens" hidden role="dialog" aria-live="assertive" tabindex="-1"><div class="lw">
@@ -498,16 +484,11 @@ input[type=range]{width:100%;height:44px;accent-color:var(--blue);cursor:pointer
 
 <dialog id="how"><div class="dlg"><button class="x" data-close>닫기</button><h3>하는 법</h3>
  <p>대화창을 눌러 진행하세요. 지도와 연도 막대, 사과도 직접 눌러 볼 수 있습니다.</p></div></dialog>
-<dialog id="note"><div class="dlg"><button class="x" data-close>닫기</button><h3>탐험 수첩</h3><ul class="facts" id="facts"></ul></div></dialog>
-<dialog id="evidence" aria-labelledby="evTitle"><div class="evidence-sheet">
- <div class="ev-top"><span id="evName">취재 기록</span><button class="ev-close" id="evClose" type="button" aria-label="취재 기록 닫기">닫기</button></div>
- <div class="ev-steps" id="evSteps" aria-label="기록 진행"></div>
- <div class="ev-voice-label">사과의 말</div><blockquote class="ev-quote" id="evQuote"></blockquote>
- <div class="ev-art" id="evArt" role="img"></div>
- <div class="ev-fact-label">취재 기록 · 자료와 해석</div>
- <h3 id="evTitle"></h3><p class="ev-text" id="evText"></p><div class="ev-boundary" id="evBoundary" hidden></div><small class="ev-source src" id="evSource"></small>
- <div class="ev-actions"><button id="evPrev" type="button">◀ 이전</button><button id="evNext" type="button">다음 장 ▶</button></div>
-</div></dialog>
+<section id="report" class="report-page" aria-labelledby="reportTitle" hidden>
+ <header class="report-bar"><button id="reportBack" type="button" aria-label="탐색 화면으로 돌아가기">← 다섯 요인으로</button><span>사과는 왜 옮겨 갈까</span><span id="reportCounter"></span></header>
+ <main class="report-scroll" id="reportScroll" tabindex="-1"><article class="report-paper" id="reportBody"></article>
+  <footer class="report-foot"><button id="reportSave" type="button">읽고 돌아가기</button></footer></main>
+</section>
 <svg width="0" height="0" style="position:absolute"><defs><polygon id="star" points="0,-10 2.9,-3.6 9.5,-3.1 4.5,1.4 6,8.1 0,4.6 -6,8.1 -4.5,1.4 -9.5,-3.1 -2.9,-3.6" fill="#ec644a" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></defs></svg>
 
 <script>
@@ -521,6 +502,10 @@ const LL=(lat,lon)=>[5+(lon-124.7)/0.01294,108+(37.5-lat)/0.0107];
 const BR='#6b2f1f',RED='#ec644a',BLUE='#3f7fd6';
  const SRC={maeil99:['매일신문, 1999','https://www.imaeil.com/page/view/1999012514404066724'],dailian:['데일리안, 2025','https://www.dailian.co.kr/news/view/1494320/'],
  dailian23:['데일리안, 2023','https://www.dailian.co.kr/news/view/1221266/'],mbc:['대구MBC, 2024','https://dgmbc.com/NewsArticle/616883'],fn:['파이낸셜뉴스, 2026','https://www.fnnews.com/news/202611031821211032'],maeil18:['매일신문, 2018','https://www.imaeil.com/page/view/2018102619262995238'],rda23:['농촌진흥청, 2023','https://rda.go.kr/board/board.do?boardId=farmprmninfo&dataNo=100000790196&mode=updateCnt&prgId=day_farmprmninfoEntry'],rda25:['농촌진흥청, 2025','https://rda.go.kr/board/board.do?boardId=truelike&dataNo=100000803516&mode=updateCnt&prgId=spe_truelike'],rdaTech:['농촌진흥청, 과수화상병 안내','https://www.rda.go.kr/middlePopOpenPopNongsaroDBView.do?no=1384&sj='],rda24:['농촌진흥청, 2024','https://rda.go.kr/board/boardfarminfo.do?CONTENT1=&dataNo=100000795830&mode=view&prgId=day_farmprmninfoEntry'],kostat23:['통계청, 2023','https://kostat.go.kr/boardDownload.es?bid=229&list_no=426050&seq=5#page=9'],krei24:['한국농촌경제연구원, 2024','https://agevent.krei.re.kr/upload/event/pdf/2024/time3/14chaper_report.pdf#page=8'],mafra24:['농림축산식품부, 2024','https://www.mafra.go.kr/bbs/home/793/578849/download.do#page=3'],rdaClimate:['농촌진흥청, 재배적지','https://weather.rda.go.kr/ftrMap.do']};
+SRC.kostat24=['통계청, 2024','https://kostat.go.kr/boardDownload.es?bid=229&list_no=431472&seq=5#page=9'];
+SRC.krei03=['한국농촌경제연구원, 2003','https://repository.krei.re.kr/bitstream/2018.oak/13377/1/%EA%B3%BC%EC%88%98%EB%86%8D%EA%B0%80%EC%9D%98%20%ED%88%AC%EC%9E%90%EA%B2%B0%EC%A0%95%EB%AA%A8%ED%98%95%EA%B3%BC%20%EC%9D%91%EC%9A%A9%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%A8%20%EA%B0%9C%EB%B0%9C.pdf#page=56'];
+SRC.krei04=['한국농촌경제연구원, 2004','https://repository.krei.re.kr/bitstream/2018.oak/14696/1/%EA%B0%9C%EB%B0%A9%ED%99%94%EC%97%90%20%EB%8C%80%EC%9D%91%ED%95%9C%20%EA%B3%BC%EC%88%98%EC%82%B0%EC%97%85%20%EB%B0%9C%EC%A0%84%EB%B0%A9%EC%95%88.pdf#page=61'];
+SRC.rdaRule=['농촌진흥청, 2025 방제지침','https://www.rda.go.kr/board/board.do?boardId=farmprmninfo&dataNo=100000799981&mode=updateCnt&prgId=day_farmprmninfoEntry'];
 const lk=k=>`<a href="${SRC[k][1]}" target="_blank" rel="noopener">${SRC[k][0]}</a>`;
 const IC={
  '날씨':`<circle r="10" fill="#ffd23f" stroke="${BR}" stroke-width="3"/>`+[...Array(8)].map((_,i)=>{const a=i*Math.PI/4;return `<line x1="${14*Math.cos(a)}" y1="${14*Math.sin(a)}" x2="${19*Math.cos(a)}" y2="${19*Math.sin(a)}" stroke="${BR}" stroke-width="3" stroke-linecap="round"/>`}).join(''),
@@ -534,31 +519,14 @@ const IC={
 const TINT={'V':'#ffe1d8','날씨':'#fff2a8','사과값':'#ffe1a0','일손':'#ffd9c9','병':'#dff2c4','도시':'#dfe6ff','선':'#e1ecff','지도':'#ffe1d8'};
 const icon=(k,s=40)=>`<svg width="${s}" height="${s}" viewBox="-24 -24 48 48" aria-hidden="true">${IC[k]||''}</svg>`;
 
-/* 탐험 수첩 */
-const FACT={
-  line:{k:'선',t:'한 해 평균 11.7℃인 곳을 이은 기준선은 1975년부터 2025년까지 북쪽으로 158km 올라갔어요. 재배 적정 온도를 뜻하지는 않아요.',s:'Open-Meteo ERA5 자료로 직접 계산'},
-  '날씨':{k:'날씨',t:'사과밭이 있는 곳의 한 해 평균 기온은 11.7℃에서 13.2℃로 올랐어요. 북쪽에서 재배할 가능성도 커졌지만 지역별 조건은 달라요.',s:'KOSIS·ERA5 자료로 직접 계산 (2026년 사과밭에는 2025년 기온 적용)'},
-  '사과값':{k:'사과값',t:'사과 농사의 수익성은 판매가격과 비용을 함께 봐야 해요. 1999년 기사에는 영주 사과밭 일부가 고추밭과 담배밭으로 바뀐 사례가 나와요.',s:lk('maeil99')},
- '일손':{k:'일손',t:'농부가 나이 들면 오래된 과수원을 닫아요. 통계청은 2023년 사과밭이 줄어든 이유로 이걸 꼽았어요.',s:lk('dailian')},
- '병':{k:'병',t:'과수화상병은 사과나무를 검게 말라 죽게 해요. 확산을 막기 위해 감염 나무를 매몰하고 과원 일부 또는 전체를 폐원합니다. 충주에서 2018~2024년 이 병으로 폐원한 면적은 358ha였어요. 지역의 전체 감소가 모두 병 때문인 것은 아니에요.',s:lk('rdaTech')+' · '+lk('rda25')},
- '도시':{k:'도시',t:'1960년대 초 대구는 전국 사과밭의 83%를 차지했어요. 도시가 커지면서 밭이 줄었지만, 도시와 날씨 중 무엇이 더 컸는지는 의견이 갈려요.',s:lk('maeil18')},
-  south:{k:'지도',t:'1975년과 2026년의 시도별 사과밭 면적 중심을 비교하면 남쪽으로 21km 이동했어요. 2025년 기온 기준선과의 남북 거리 차이는 179km예요.',s:'통계청 KOSIS 재배면적 · Open-Meteo ERA5로 직접 계산'},
-  share:{k:'지도',t:'전국 사과밭 넓이를 100칸으로 나누면 경북·대구는 1975년 52칸, 2026년 61칸이에요. 이는 비중이에요. 대구·경북의 실제 면적은 별도의 1993~2023년 자료에서 36,021ha→20,151ha로 줄었어요.',s:'1975~2026년 비중: 통계청 KOSIS · 1993~2023년 면적: '+lk('rda23')},
-  v:{k:'V',t:'춘천의 기간별 평균 기온은 10.5℃ → 11.0℃ → 11.7℃로 올랐어요. 강원 전체 사과밭 넓이는 1981년 1,536ha → 2007년 114ha → 2026년 2,214ha로 줄었다가 다시 늘었어요.',s:'통계청 KOSIS 재배면적(해당 연도) · Open-Meteo ERA5(1975~1981, 1981~2007, 2007~2025 기간 평균)'},
- yanggu:{k:'지도',t:'경북 영천에서 사과를 키우던 박현수 씨는 2018년 강원 양구에 땅을 사고 2020년부터 사과나무를 심었어요. 영천에선 10일마다 하던 약 치기를 양구에선 15일마다 해도 됐어요. 양구군 스마트과수원 사업은 사업비의 30%를 나라가, 30%를 지방정부가 대요.',s:lk('mbc')+' · '+lk('fn')}
-};
-const ORDER=['line','날씨','사과값','일손','병','도시','south','share','v','yanggu'];
 const got=new Set();
-function renderFacts(el){const L=ORDER.filter(k=>got.has(k));el.innerHTML=L.length?L.map(k=>{const f=FACT[k];return `<li><span class="k" style="--tint:${TINT[f.k]}">${icon(f.k,34)}</span><div><p>${f.t}</p><small class="src">${f.s}</small></div></li>`}).join(''):'<li style="display:block;text-align:center;opacity:.7">아직 적은 게 없어요. 이야기를 따라가면 한 줄씩 적혀요.</li>'}
-let tt;function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),1800)}
-function addFact(k){if(got.has(k))return;got.add(k);$('#ncount').textContent=got.size;const b=$('#nbtn');b.classList.remove('bump');void b.offsetWidth;b.classList.add('bump');toast('◀ 적었어요!')}
-$('#nbtn').onclick=()=>{renderFacts($('#facts'));$('#note').showModal()};
+function addFact(k){got.add(k)}
 $('#howBtn').onclick=()=>$('#how').showModal();
 $$('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
 $$('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d)d.close()}));
 
 /* ── 대화창 ── */
- const NAME={chef1:'사장 사과',chef2:'막내 사과',chef3:'멋쟁이 사과',farmer:'농장주 할아버지',sun:'증인 · 날씨',shopper:'증인 · 수익성',worker:'증인 · 일손',plain:'증인 · 병',city:'증인 · 도시',nar:'해설'};
+ const NAME={chef1:'사장 사과',chef2:'막내 사과',chef3:'멋쟁이 사과',farmer:'농장주 할아버지',sun:'단서 · 날씨',shopper:'단서 · 수익성',worker:'단서 · 일손',plain:'단서 · 병',city:'단서 · 도시',nar:'해설'};
 const box=$('#box'),sayEl=$('#say'),acts=$('#acts');
 let cast={L:null,R:null},queue=[],typing=null,full='',after=null,bursting=false;
 function burst(t){return new Promise(res=>{bursting=true;const b=$('#burst');$('#burstT').innerHTML='<span>'+t+'</span>';b.hidden=false;b.classList.remove('go');void b.offsetWidth;b.classList.add('go');
@@ -611,7 +579,7 @@ S[3]={act:'2막 · 북쪽으로 출발',bd:'road',L:'chef3',R:'chef2',enter(){
   say([['chef3','사과밭은 어디로 갔을까?'],['chef2','날씨를 따랐다면… 시원한 쪽이겠지?']],()=>note('nar','지도에서 <b>짐작한 곳</b>을 눌러 보세요.'))}};
  S[4]={act:'2막 · 길에서 주운 신문',bd:'road',L:'chef1',R:'chef2',enter(){enter4()}};
  S[5]={act:'3막 · 사과밭도 북쪽으로 갔을까?',bd:'gangwon',L:'chef1',R:'chef2',enter(){enter7()}};
-S[6]={act:'4막 · 가는 길에 만난 증인',bd:'plain',R:'chef3',enter(){enter5()}};
+S[6]={act:'4막 · 사과밭을 바꾼 다섯 요인',bd:'plain',R:'chef3',enter(){enter5()}};
 S[7]={act:'5막 · 강원은 줄었다 늘었다',bd:'gangwon',L:'chef1',R:'chef2',enter(){enterV()}};
 S[8]={act:'6막 · 경북 사과밭에서',bd:'orchard',L:'chef1',R:'farmer',enter(){enter8()}};
 S[9]={act:'커튼콜',bd:'spot',enter(){setCast(null,null);box.hidden=true;measure();enter9()}};
@@ -644,7 +612,7 @@ function draw4(i){const y=isoY(i),y0=isoY(0),km=Math.round((YR[i][1]-YR[0][1])*1
   say([['nar','11.7℃ 기준선은 북쪽으로 <b class="bl">158km</b> 이동했어요.'],['chef2','사과밭도 따라갔을까?']],()=>ask([['사과밭의 움직임 보기','r',()=>go(5)]]))});
  $('#replay').onclick=()=>{$('#year4').value=0;draw4(0)};
 
-/* 5 증인 */
+/* 5 요인 */
 const WIT=[
   {k:'날씨',big:'북쪽 문이 열렸어요',chip:'11.7℃ → 13.2℃',short:'사과밭이 있는 곳의 기온은 올랐어요. 북쪽 재배 가능성은 커졌지만 지역별 조건은 달라요.',img:'sun',bd:'heat',say:'더위는 진짜야. 북쪽에서 사과를 키우려는 사람도 생겼지.',re:'날씨 얘기는 맞았네. 그런데 그게 다일까?'},
  {k:'사과값',label:'수익성',big:'사과 농사 수익이 줄었어요',chip:'영주 사례 · 1999년',short:'사과 판매가격과 농사 수익은 달라요. 영주에선 일부 사과밭이 고추밭·담배밭으로 바뀌었어요.',img:'shopper',bd:'market',say:'사과 농사로 남는 돈이 줄면 다른 작물을 심을 수도 있어.',re:'사과 대신 다른 작물을 선택한 사례구나.'},
@@ -655,7 +623,7 @@ let talking=false,raf5=0,W5=[];
 function tray(){$('#tray').innerHTML='<span class="t">모은 단서 '+WIT.filter(w=>got.has(w.k)).length+'/5</span>'+WIT.map(w=>`<span class="dot${got.has(w.k)?' got':''}" style="${got.has(w.k)?'background:'+TINT[w.k]:''}" title="${w.k}">${got.has(w.k)?icon(w.k,30):'<b class="pop" style="color:#b8ab90">?</b>'}</span>`).join('')}
 const BAND='<svg viewBox="0 0 60 30" style="position:absolute;width:24%;left:58%;top:52%;transform:rotate(-20deg)"><rect x="2" y="4" width="56" height="22" rx="11" fill="#f6d5b0" stroke="#6b2f1f" stroke-width="2.5"/><rect x="22" y="4" width="16" height="22" fill="#fbe7cf" stroke="#6b2f1f" stroke-width="2"/></svg>';
 function enter5(){const f=$('#field');f.classList.remove('talk');f.querySelectorAll('.wd').forEach(e=>e.remove());$('#wcard').innerHTML='';talking=false;tray();
- W5=WIT.map((w,i)=>{const b=document.createElement('button');b.className='wd'+(got.has(w.k)?' got':'');b.setAttribute('aria-label',`증인 사과 ${i+1} 만나기`);
+ W5=WIT.map((w,i)=>{const b=document.createElement('button');b.className='wd'+(got.has(w.k)?' got':'');b.setAttribute('aria-label',`${w.label||w.k} 취재 기록 읽기`);
   b.innerHTML=`<span class="fl"><img src="img/${w.img}.webp" alt="">${w.img==='plain'?BAND:''}</span><span class="q">${got.has(w.k)?'✓':'?'}</span>`;f.appendChild(b);
   b.onclick=()=>meet(i);return {el:b,w,i,dx:0,v:(i%2?-1:1)*(18+i*4)}});
  cancelAnimationFrame(raf5);let t0=performance.now();
@@ -667,103 +635,56 @@ function enter5(){const f=$('#field');f.classList.remove('talk');f.querySelector
  const n=WIT.filter(w=>got.has(w.k)).length;
   if(n===5)ask([['강원 사례 보러 가기','r',()=>go(7)]],['chef3','단서는 다 모았어. 강원에서는 어떻게 달라졌을까?']);
  else{box.hidden=true;measure();light(null)}}
-const EVIDENCE={
- 날씨:[
-  {title:'사과밭이 있는 곳부터 따뜻해졌다',text:'사과밭 면적으로 가중한 지역의 한 해 평균기온은 옛날 11.7℃에서 최근 13.2℃로 올랐다. 지금의 사과는 예전보다 따뜻한 곳에서 자라고 있다.',mark:'11.7℃ → 13.2℃',source:'KOSIS 사과 재배면적 · ERA5 기온 직접 계산'},
-  {title:'북쪽에서 재배할 가능성도 커졌다',text:'사과는 비교적 서늘한 기후에서 재배하는 과수다. 기온 변화는 강원 같은 북쪽 지역에 새로운 선택지를 열 수 있다. 실제 재배에는 날씨뿐 아니라 땅과 사람의 결정도 필요하다.',mark:'북쪽의 재배 가능성',source:lk('rdaClimate')},
-  {title:'하지만 사과밭의 중심은 따라가지 않았다',text:'11.7℃ 기준선은 북쪽으로 158km 올라갔다. 같은 기간 사과밭 면적의 중심은 21km 남쪽으로 갔다. 기온 변화는 확인되지만, 전국 사과밭의 움직임을 그것만으로 설명할 수는 없다.',mark:'기온선 ↑158km · 밭 중심 ↓21km',source:'KOSIS·ERA5 시도별 자료 직접 계산'}],
- 사과값:[
-  {title:'수익이 줄자 사과밭도 줄었다',text:'한국농촌경제연구원은 수익성 하락과 함께 사과 재배면적이 1990년대 평균 4만 6천ha에서 2000년대 2만 8천ha로 감소했다고 정리했다. 면적은 이후 다시 늘었다.',mark:'1990년대 4.6만 → 2000년대 2.8만ha',source:lk('krei24')},
-  {title:'영주에선 다른 작물을 택했다',text:'1999년 영주의 일부 사과밭은 고추밭과 담배밭으로 바뀌었다. 밭이 같은 자리에 있어도 농부가 사과 대신 다른 작물을 심으면 사과 지도의 면적은 줄어든다.',mark:'영주 · 작물 전환',source:lk('maeil99')},
-  {title:'사과값과 농가 수익은 같은 숫자가 아니다',text:'판매가격이 높아져도 농사에 드는 비용이 더 크면 수익은 줄 수 있다. 이 기록이 보여주는 것은 수익성 하락과 지역의 작물 전환 사례다. 모든 지역의 전환 이유를 뜻하지는 않는다.',mark:'판매가격 ≠ 남는 돈',source:lk('krei24')+' · '+lk('maeil99')}],
- 일손:[
-  {title:'나무가 남아 있어도 밭은 닫힐 수 있다',text:'사과나무는 해마다 관리해야 한다. 농부가 나이 들고 오래된 과원을 계속 돌보기 어려워지면, 새 과원을 여는 대신 기존 밭을 폐원하는 선택이 생긴다.',mark:'노후 과원의 폐원',source:lk('kostat23')},
-  {title:'2023년 면적 감소에도 이 이유가 적혔다',text:'통계청은 2023년 전국 사과 재배면적이 전년보다 692ha 줄었다고 발표하며, 농촌 고령화에 따른 노후 과수 폐원 등을 원인으로 들었다.',mark:'2023년 전년 대비 −692ha',source:lk('kostat23')},
-  {title:'이 수치는 52년 전체의 설명은 아니다',text:'통계청의 설명은 2023년 감소를 해석하는 근거다. 1975년부터 어느 지역에서 몇 ha가 고령화 때문에 사라졌는지는 이 자료만으로 계산할 수 없다.',mark:'확인한 범위 · 2023년',source:lk('kostat23')}],
- 병:[
-  {title:'나무가 불에 탄 듯 검게 마른다',text:'과수화상병은 사과와 배 등에 발생하는 세균병이다. 감염되면 꽃·잎·가지 등이 갈색이나 검은색으로 변해 마른다. 한 과원의 병은 주변 과원의 방제 문제로도 이어진다.',art:'sick',source:lk('rda24')},
-  {title:'확산을 막으려 감염 나무를 제거한다',text:'발생이 확인되면 나무를 제거하고, 피해 정도와 현장 판단에 따라 과원 일부 또는 전체를 폐원할 수 있다. 병이 났다고 언제나 과수원 전체를 없애는 것은 아니다.',art:'clear',source:lk('rda24')},
-  {title:'충주에서 실제로 358ha가 폐원됐다',text:'농촌진흥청에 따르면 2018~2024년 충주의 과수화상병 폐원 면적은 358ha다. 충주 재배면적이 2018~2025년 943ha 줄었지만, 그 감소분 전부가 화상병 때문은 아니다.',art:'area',source:lk('rda25')}],
- 도시:[
-  {title:'대구는 한때 사과의 중심이었다',text:'1960년대 초 대구 사과밭은 9,523ha로 전국의 83%였다. 도시가 커지면서 밭의 자리는 재배 외의 쓰임과 경쟁하게 됐다.',mark:'대구 · 9,523ha · 83%',source:lk('maeil18')},
-  {title:'도시화는 전국 면적 변화의 한 이유다',text:'농림축산식품부는 1993년 이후 약 10년 동안 사과 재배면적이 줄어든 배경으로 도시화와 재배 품목 다변화 등을 들었다. 땅의 쓰임이 바뀌면 사과밭도 지도에서 사라진다.',mark:'1993년 이후 감소기',source:lk('mafra24')},
-  {title:'대구의 변화에는 해석이 갈린다',text:'대구 사과가 줄어든 데 기후 변화가 얼마나 컸는지, 도시 성장과 다른 지역으로 퍼진 재배기술이 얼마나 컸는지 전문가 의견은 다르다. 도시화만의 기여분도 따로 집계되지 않았다.',mark:'원인별 비중은 미확인',source:lk('maeil18')}]
+/* 다섯 요인: 장면에서 열리는 독립 취재 페이지 */
+const REPORTS={
+ 날씨:{title:'따뜻해진 강원에 새 사과밭이 생겼다',deck:'기온이 오르면서 추위 때문에 사과를 키우기 어려웠던 곳에도 농부가 나무를 심었다.',stat:'158km ↑',statLabel:'11.7℃ 기준선의 북상 거리. 1975년의 기준 기온과 2025년을 비교.',
+ blocks:[
+  ['북쪽으로 이동한 기온선','1971~1975년 사과밭이 있던 곳의 연평균 기온은 11.7℃였다. 같은 기온인 곳을 2025년 자료에서 찾으면 158km 북쪽이다. 기온 변화로 북쪽에서 사과를 키울 수 있는 여건이 달라졌다.','KOSIS 시도별 사과 재배면적 · Open-Meteo ERA5 연평균 기온 직접 계산'],
+  ['양구에 새로 심은 사과나무','경북 영천에서 사과를 키우던 박현수 씨는 2018년 강원 양구에 땅을 사고 2020년부터 사과나무를 심었다. 영천에서는 10일마다 하던 방제를 양구에서는 15일마다 했다고 전했다. 기후 변화가 만든 재배 여건을 농부가 새 밭으로 연결한 사례다.','mbc']],
+ method:'11.7℃는 옛 사과밭의 비교 기준이며 사과 재배 적정 온도는 아니다.'},
+ 사과값:{title:'사과 농사의 소득 이점이 줄었다',deck:'같은 면적에서 사과 농사가 고추보다 많이 벌었지만, 그 차이가 좁혀졌다. 담배와의 소득 비교 자료는 확인되지 않았다.',stat:'2.1배 → 1.05배',statLabel:'노지고추 대비 사과의 10a당 실질소득 · 1994년 → 2000년 전국 평균.',
+ blocks:[
+  ['고추보다 얼마나 더 벌었나','1994년 10a당 실질소득은 사과 215만 원, 노지고추 104만 6천 원이었다. 2000년에는 사과 134만 7천 원, 노지고추 128만 6천 원이었다. 사과 소득은 37% 줄고, 고추와의 차이는 6만 1천 원까지 좁혀졌다.','krei03'],
+  ['영주 농부가 나무를 벤 이유','1999년 취재 당시 영주의 손정자 씨는 수해까지 겹친 전년도 사과밭 2천 평에서 받은 돈이 500만 원도 안 됐고, 3년째 농사를 망쳤다고 말했다. 나무를 베고 2년 정도 고추를 심어 본 뒤 사과 농사를 다시 검토할 생각이었다. 마을의 다른 밭도 고추·담배밭으로 바뀌었다.','maeil99'],
+  ['사과 판매가격은 얼마나 떨어졌나','전국 사과 농가판매가격은 1999년 1kg당 1,505원에서 2000년 806원으로 46% 낮아졌다. 하지만 2001년에는 1,220원으로 다시 올랐다. 이 가격 변화는 영주 농가가 1998년에 나무를 벤 이유를 직접 설명하는 수치는 아니다.','krei04']],
+ method:'소득은 판매액에서 경영비를 뺀 금액이다. 전국 평균으로 영주의 고추·담배 수입을 계산할 수는 없다. 당시 그 농가의 고추·담배 소득은 확인되지 않았다.'},
+ 일손:{title:'돌볼 사람이 줄어 과원을 닫았다',deck:'나무를 돌볼 사람과 인건비는 사과밭을 계속 유지할지 결정하는 조건이다.',stat:'−491ha',statLabel:'2024년 전국 사과 재배면적의 전년 대비 감소.',
+ blocks:[
+  ['늙은 나무와 농부','통계청은 2023년 사과 재배면적 감소 이유로 농촌 고령화에 따른 노후 과수원 폐원 등을 꼽았다. 농부가 새 나무를 심어 과원을 이어가지 못하면 사과밭이 폐원한다.','kostat23'],
+  ['인건비가 오른 다음 해','2024년 사과 재배면적은 33,298ha로 전년보다 491ha 줄었다. 통계청은 인건비 상승 등을 감소 이유로 들었다. 사과나무를 돌보고 수확할 노동력을 구하는 비용이 밭을 유지하는 부담이 됐다.','kostat24']],
+ method:'491ha는 2024년 전체 감소 면적이며 인건비만으로 줄어든 면적은 아니다.'},
+ 병:{title:'과수화상병으로 사과밭을 폐원했다',deck:'병이 번지는 것을 막으려고 감염된 나무를 제거한다. 충주에서는 실제 폐원 면적이 집계됐다.',stat:'358ha',statLabel:'2018~2024년 충주에서 과수화상병으로 폐원한 사과밭.',
+ blocks:[
+  ['병이 나면 나무를 제거한다','과수화상병은 사과·배 등에 생기는 세균병이다. 감염이 확인되면 병의 확산을 막기 위해 방제 명령을 내린다. 감염 정도에 따라 과원 일부 또는 전체의 나무를 제거하고 폐원한다.','rdaRule'],
+  ['충주에서 폐원한 358ha','농촌진흥청이 집계한 충주의 과수화상병 폐원 면적은 2018~2024년 358ha다. 같은 지역의 사과 재배면적은 2018년 1,898ha에서 2025년 955ha로 줄었다. 그중 병으로 폐원한 면적이 별도로 확인되는 것이다.','rda25'],
+  ['다시 심는 것도 기다려야 한다','과수화상병으로 폐원한 과원에는 일정 기간 사과·배를 다시 심을 수 없다. 재식재 금지 기간은 2025년 18개월로 단축됐다. 나무를 제거하는 데서 끝나지 않고 다음 재배까지 시간이 걸린다.','rda25']],
+ method:'358ha는 충주의 과수화상병 폐원 면적이다. 충주 사과밭 전체 감소분 943ha와는 다르다.'},
+ 도시:{title:'도시가 커지며 대구의 사과밭이 줄었다',deck:'대구의 도시가 확장되고 사과를 재배하는 지역도 달라졌다.',stat:'9,523ha',statLabel:'1960년대 초 대구의 사과 재배면적. 당시 전국의 약 83%.',
+ blocks:[
+  ['전국 사과의 중심이었던 대구','1960년대 초 대구의 사과밭은 9,523ha로 전국의 83%였다. 이후 대구의 도시 면적이 넓어지면서 사과 재배지는 크게 줄었다.','maeil18'],
+  ['도시화와 작물 전환','농림축산식품부는 1993년부터 약 10년간 전국 사과 재배면적이 감소한 이유로 도시화와 재배 품목의 다변화를 들었다. 일부 밭은 도시 확장에 밀리고, 일부는 다른 작물을 심는 땅이 됐다.','mafra24'],
+  ['다른 지역에서도 사과를 키웠다','대구 밖으로 사과 재배기술이 퍼진 것도 주산지가 달라진 이유로 제시된다. 대구의 밭이 줄고 다른 지역에서 사과를 심으면서 전국 사과밭의 분포가 바뀌었다.','maeil18']],
+ method:'도시화·기후·재배기술이 대구의 감소에 각각 얼마나 기여했는지는 집계되지 않았다.'}
 };
-const EVIDENCE_SCOPE={날씨:'시도별 연평균 기온과 재배면적의 비교다. 개별 과수원의 재배 적합성을 판정한 결과는 아니다.',사과값:'전국의 시기별 경향과 영주 사례를 연결했다. 가격만으로 농가 수익을 계산하지 않았다.',일손:'통계청이 꼽은 2023년 감소 이유다. 52년 전체 감소 중 고령화의 몫은 알 수 없다.',병:'358ha는 충주의 과수화상병 폐원 면적이다. 충주 재배면적 감소 전체나 전국 감소를 뜻하지 않는다.',도시:'대구 사례와 전국 감소기의 설명이다. 도시화·기후·재배기술의 상대적 비중은 확인되지 않았다.'};
-const EVIDENCE_VOICES={
- 날씨:['밭이 있는 곳도 따뜻해졌어.','북쪽에 길이 열렸지.','그런데 밭은 따라갔을까?'],
- 사과값:['사과로 남는 돈이 줄었어.','다른 작물을 심기도 했지.','값과 수익은 달라.'],
- 일손:['오래된 밭을 돌보기 어려워.','닫힌 과원이 숫자로 남았어.','어디까지 알 수 있을까?'],
- 병:['잎과 가지가 검게 말랐어.','확산을 막아야 했지.','폐원한 면적을 확인했어.'],
- 도시:['대구에 사과밭이 많았어.','도시가 커지며 밭도 바뀌었지.','이유가 하나였을까?']
-};
-/* 취재 기록 낙서 그림 */
-const DD=(()=>{const K='#2a2420',G='#b8b2aa',SW=5;
-const st=(w=SW,c=K)=>`fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"`;
-const wf=`fill="#fff" stroke="${K}" stroke-width="${SW}" stroke-linecap="round" stroke-linejoin="round"`;
-const g=(x,y,s,inner)=>`<g transform="translate(${x} ${y}) scale(${s})">${inner}</g>`;
-const body=`<path d="M0-22C-8-33-33-31-33-4C-33 22-15 32 0 30C15 32 33 22 33-4C33-31 8-33 0-22Z" ${wf}/><path d="M0-23Q1-32 6-38" ${st(4.5)}/><path d="M5-31Q16-42 25-34Q15-25 5-31Z" ${wf} stroke-width="4"/>`;
-const F={
- happy:`<path d="M-17-4q5-8 10 0M7-4q5-8 10 0" ${st(4.5)}/><path d="M-10 9q5 7 10 0q5 7 10 0" ${st(4.5)}/>`,
- hot:`<circle cx="-11" cy="-4" r="4" fill="${K}"/><circle cx="11" cy="-4" r="4" fill="${K}"/><path d="M-10 11q5-4 10 0q5 4 10 0" ${st(4.5)}/>`,
- sad:`<circle cx="-11" cy="-4" r="4" fill="${K}"/><circle cx="11" cy="-4" r="4" fill="${K}"/><path d="M-8 15q8-9 16 0" ${st(4.5)}/>`,
- hmm:`<circle cx="-11" cy="-4" r="4" fill="${K}"/><circle cx="11" cy="-4" r="4" fill="${K}"/><path d="M-7 12h14" ${st(4.5)}/>`,
- tired:`<path d="M-17-3h10M7-3h10" ${st(4.5)}/><ellipse cx="0" cy="12" rx="4" ry="5" ${st(4)}/>`};
-const apple=(x,y,s,face)=>g(x,y,s,body+F[face]);
-const drops=pts=>pts.map(([x,y])=>`<path d="M${x-2.5} ${y}q2.5 7 5 0" ${st(2.6)}/>`).join('');
-const heat=xs=>xs.map(([x,y,h])=>`<path d="M${x} ${y}q-5 ${-h/4} 0 ${-h/2}t0 ${-h/2}" ${st(3,G)}/>`).join('');
-const star=(x,y,r)=>{let d='';for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,rr=i%2?r*.52:r;d+=(i?'L':'M')+(x+rr*Math.cos(a)).toFixed(1)+' '+(y+rr*Math.sin(a)).toFixed(1)}return `<path d="${d}Z" fill="#fff" stroke="${K}" stroke-width="3.5" stroke-linejoin="round"/>`};
-const tree=(x,y,s,dark)=>g(x,y,s,`<path d="M-6 38L-4 6M6 38L4 6" ${st()}/><path d="M-10 40h20" ${st()}/><path d="M-6 8C-30 12-34-12-20-18C-22-36 2-40 8-28C26-34 36-10 22-2C26 10 6 14-6 8Z" ${dark?`fill="${K}" stroke="${K}" stroke-width="${SW}" stroke-linejoin="round"`:wf}/>${dark?'':`<circle cx="-8" cy="-10" r="4" ${st(3.5)}/><circle cx="10" cy="-16" r="4" ${st(3.5)}/>`}`);
-const arrow=(x1,y1,x2,y2,c=K,w=SW)=>{const a=Math.atan2(y2-y1,x2-x1),h=11;return `<path d="M${x1} ${y1}L${x2} ${y2}M${(x2-h*Math.cos(a-.5)).toFixed(1)} ${(y2-h*Math.sin(a-.5)).toFixed(1)}L${x2} ${y2}L${(x2-h*Math.cos(a+.5)).toFixed(1)} ${(y2-h*Math.sin(a+.5)).toFixed(1)}" ${st(w,c)}/>`};
-const coin=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}" ${wf}/><circle cx="${x}" cy="${y}" r="${r*.62}" ${st(3)}/>`;
-const q=(x,y,s)=>g(x,y,s,`<path d="M-7-8q0-10 8-10t8 9q0 6-8 9v6" ${st(4.5)}/><circle cx="1" cy="15" r="3" fill="${K}"/>`);
-const field=(x,y,w,h)=>`<path d="M${x} ${y}h${w}v${h}h${-w}Z" ${wf}/><path d="M${x+8} ${y+h*.35}h${w-16}M${x+8} ${y+h*.68}h${w-16}" ${st(3,G)}/>`;
-const P={
- 날씨:[
-  ()=>heat([[48,40,22],[60,32,26],[100,32,26],[112,40,22],[38,70,18],[122,70,18]])+apple(80,66,1,'hot')+drops([[63,46],[97,46],[54,72],[106,72],[80,90]]),
-  ()=>star(22,52,14)+star(46,22,14)+star(80,12,13)+star(114,22,14)+star(138,52,14)+apple(80,76,.92,'happy'),
-  ()=>`<path d="M14 26h132" ${st(5,'#3f7bd6')}/>${arrow(140,64,140,34,'#3f7bd6',4)}<path d="M14 64h132" ${st(3,G)} stroke-dasharray="6 7"/>`+apple(70,84,.62,'hmm')+arrow(108,72,108,96,K,4)+q(130,88,.9)],
- 사과값:[
-  ()=>coin(40,46,20)+coin(56,70,20)+arrow(86,34,104,92)+apple(132,70,.72,'sad'),
-  ()=>apple(36,64,.78,'hmm')+arrow(66,64,92,64)+g(126,62,1,`<path d="M-12-14C-2-18 14-12 14 4C14 18 4 30-12 36C-4 26-2 14-6 2C-8-6-14-8-12-14Z" fill="#ec644a" stroke="${K}" stroke-width="${SW}" stroke-linejoin="round"/><path d="M-16-12q8-10 20-4q-4 6-12 6" fill="#fff" ${st(4.5).replace('fill="none" ','')}/><path d="M-4-16q2-10 10-14" ${st(4.5)}/>`),
-  ()=>g(42,62,1,`<path d="M-26-20h34l18 20l-18 20h-34Z" ${wf}/><circle cx="10" cy="0" r="4" ${st(3.5)}/><path d="M-18-6h16M-18 6h10" ${st(3.5)}/>`)+`<path d="M80 54h16M80 66h16M98 46L78 74" ${st(4.5)}/>`+g(124,66,1,`<path d="M-18-6C-24 20 24 20 18-6C14-14-14-14-18-6Z" ${wf}/><path d="M-10-14L-14-26h28L10-14" ${wf}/>`)+drops([[136,40]])],
- 일손:[
-  ()=>tree(46,56,.95,false)+`<path d="M88 96V46" ${st()}/><path d="M70 34h36v24H70Z" ${wf}/><path d="M80 40l16 12M96 40L80 52" ${st(4,'#ec644a')}/>`+apple(130,74,.62,'tired')+`<path d="M140 38h9l-9 9h9M151 24h7l-7 7h7" ${st(3,G)}/>`,
-  ()=>field(22,30,76,58)+`<path d="M30 38l60 42M90 38l-60 42" ${st(5,'#ec644a')}/>`+arrow(124,26,124,88)+`<path d="M110 100h28" ${st(3,G)}/>`,
-  ()=>g(66,56,1,`<circle cx="-6" cy="-6" r="24" ${wf}/><path d="M11 11l20 20" ${st(8)}/>`)+q(60,52,.9)+`<path d="M116 30h28M116 52h28M116 74h18" ${st(3.5,G)}/>`],
- 병:[
-  ()=>heat([[70,26,20],[86,20,22],[102,26,20]])+tree(86,62,1,true)+apple(34,78,.55,'sad')+apple(138,78,.55,'sad'),
-  ()=>tree(60,60,.95,false)+`<path d="M34 24l52 64M86 24l-52 64" ${st(6,'#ec644a')}/>`+g(124,60,1,`<path d="M0-34v44" ${st()}/><path d="M-8-38h16" ${st()}/><path d="M-12 10h24l-4 22q-8 6-16 0Z" ${wf}/>`),
-  ()=>field(18,28,124,66)+`<path d="M34 46l14 16M48 46L34 62M74 46l14 16M88 46L74 62M114 46l14 16M128 46l-14 16" ${st(4)}/>`],
- 도시:[
-  ()=>star(22,52,14)+star(46,22,14)+star(80,12,13)+star(114,22,14)+star(138,52,14)+apple(80,76,.92,'happy'),
-  ()=>tree(36,66,.7,false)+arrow(62,70,84,70)+`<path d="M92 96V40h26v56M118 96V22h30v74M86 96h66" ${wf}/><path d="M100 50h10M100 64h10M100 78h10M126 34h14M126 50h14M126 66h14M126 80h14" ${st(3.5)}/>`,
-  ()=>apple(80,78,.7,'hmm')+`<path d="M16 16h52v30h-30l-10 10v-10h-12Z" ${wf}/><path d="M92 16h52v30h-12v10l-10-10h-30Z" ${wf}/>`+q(42,32,.62)+`<path d="M118 22v12" ${st(4.5)}/><circle cx="118" cy="40" r="2.8" fill="${K}"/>`]};
-const MARK={병:['잎·가지가 검게 마름','감염 나무 제거','충주 358ha']};
-function svg(k,i){const f=P[k]&&P[k][i];if(!f)return '';
- return `<svg class="dd" viewBox="0 0 160 110" aria-hidden="true"><defs><filter id="ddw" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="3.2"/></filter></defs><g filter="url(#ddw)">${f()}</g></svg>`}
-return {svg,mark:(k,i,m)=>m||(MARK[k]&&MARK[k][i])||''}})();
-function evidenceArt(w,p){const i=EVIDENCE[w.k].indexOf(p);return DD.svg(w.k,i)+`<strong class="pop ev-mark">${DD.mark(w.k,i,p.mark)}</strong>`}
-let evWitness=null,evPage=0,evSaved=false;
-function renderEvidence(){const w=WIT[evWitness],pages=EVIDENCE[w.k],p=pages[evPage];$('#evidence').dataset.topic=w.k;$('#evName').textContent=`취재 기록 · ${w.label||w.k}  ${evPage+1}/${pages.length}`;$('#evQuote').textContent='“'+EVIDENCE_VOICES[w.k][evPage]+'”';
- $('#evSteps').innerHTML=pages.map((_,j)=>`<i class="${j<=evPage?'on':''}"></i>`).join('');$('#evArt').innerHTML=evidenceArt(w,p);$('#evArt').setAttribute('aria-label',p.mark||p.title);
- $('#evTitle').textContent=p.title;$('#evText').textContent=p.text;const last=evPage===pages.length-1;$('#evBoundary').hidden=!last;$('#evBoundary').innerHTML=last?'<b>이 단서가 말해 주는 범위</b>'+EVIDENCE_SCOPE[w.k]:'';$('#evSource').innerHTML=p.source;$('#evPrev').disabled=evPage===0;$('#evNext').textContent=last?'수첩에 단서 넣기 ✓':'다음 장 ▶';$('#evidence').scrollTop=0}
-function meet(i){if(talking)return;evWitness=i;evPage=0;evSaved=false;talking=true;$('#field').classList.add('talk');W5.forEach(x=>x.el.classList.toggle('me',x.i===i));box.hidden=true;measure();renderEvidence();$('#evidence').showModal()}
-$('#evPrev').onclick=()=>{if(evPage>0){evPage--;renderEvidence()}};
-$('#evNext').onclick=()=>{if(evPage<EVIDENCE[WIT[evWitness].k].length-1){evPage++;renderEvidence();return}const o=W5[evWitness],w=o.w;evSaved=true;addFact(w.k);tray();o.el.classList.add('got');o.el.querySelector('.q').textContent='✓';$('#evidence').close()};
-$('#evClose').onclick=()=>$('#evidence').close();
-$('#evidence').addEventListener('close',()=>{talking=false;$('#field').classList.remove('talk');W5.forEach(x=>x.el.classList.remove('me'));light(null);if(!evSaved){box.hidden=true;measure();return}
- const n=WIT.filter(x=>got.has(x.k)).length;if(n===5)ask([['강원 사례 보러 가기','r',()=>go(7)]],['chef3','날씨 외의 사정도 확인했어. 강원은 어땠을까?']);else{box.hidden=true;measure()}});
+let reportWitness=null,reportReturning=false;
+function renderReport(i){const w=WIT[i],d=REPORTS[w.k];reportWitness=i;const page=$('#report');page.dataset.topic=w.k;$('#reportCounter').textContent=`${i+1} / 5`;
+ $('#reportBody').innerHTML=`<div class="report-eyebrow">${icon(w.k,34)} 취재 기록 ${String(i+1).padStart(2,'0')} · ${w.label||w.k}</div><h1 id="reportTitle">${d.title}</h1><p class="report-deck">${d.deck}</p><div class="report-stat"><strong>${d.stat}</strong><span>${d.statLabel}</span></div>${d.blocks.map(([h,p,src])=>`<section class="report-block"><h2>${h}</h2><p>${p}</p>${src?`<p class="src">자료: ${SRC[src]?lk(src):src}</p>`:''}</section>`).join('')}<aside class="report-method"><b>자료 기준</b><p>${d.method}</p></aside>`;
+ $('#reportScroll').scrollTop=0;page.hidden=false;$('#reportScroll').focus({preventScroll:true})}
+function meet(i){if(talking)return;talking=true;reportReturning=false;$('#field').classList.add('talk');W5.forEach(x=>x.el.classList.toggle('me',x.i===i));box.hidden=true;measure();history.pushState({appleReport:i},'',`#report-${['weather','income','labor','disease','city'][i]}`);renderReport(i)}
+function leaveReport(save=false,fromHistory=false){if(reportWitness===null)return;const i=reportWitness,w=WIT[i],o=W5[i];if(save){addFact(w.k);tray();o.el.classList.add('got');o.el.querySelector('.q').textContent='✓'}
+ reportWitness=null;$('#report').hidden=true;talking=false;$('#field').classList.remove('talk');W5.forEach(x=>x.el.classList.remove('me'));light(null);box.hidden=true;measure();
+ if(!fromHistory&&history.state?.appleReport!==undefined){reportReturning=true;history.back()}else if(!fromHistory)history.replaceState(null,'',location.pathname+location.search);
+ if(save&&WIT.every(x=>got.has(x.k)))ask([['강원 사례 보러 가기','r',()=>go(7)]],['chef3','날씨 외의 사정도 확인했어. 강원은 어땠을까?'])}
+$('#reportBack').onclick=()=>leaveReport();
+$('#reportSave').onclick=()=>leaveReport(true);
+window.addEventListener('popstate',e=>{if(reportReturning){reportReturning=false;return}if(e.state?.appleReport!==undefined)renderReport(e.state.appleReport);else leaveReport(false,true)});
 
 /* 7 반전 */
 const m7=$('#map7'),SH=[['강원',0],['경기·충청',2],['경북·대구',1],['전라',3],['경남',4]];let anim7;
 function draw7(t){const n=YR.length-1,f=t*n,i=Math.min(n,Math.floor(f)),k=f-i,a=YR[i],b=YR[Math.min(n,i+1)];
- const L=(p,q)=>p+(q-p)*k,iso=LL(L(a[1],b[1]),128)[1],cy=LL(L(a[2],b[2]),L(a[3],b[3]))[1],y0=LL(YR[0][2],YR[0][3])[1],
-  tk=Math.round((L(a[1],b[1])-YR[0][1])*111),ok=Math.round((L(a[2],b[2])-YR[0][2])*111);
- let h=mapPaths()+`<line x1="-6" x2="394" y1="${y0}" y2="${y0}" stroke="${BR}" stroke-width="2.5" stroke-dasharray="7 6" opacity=".55"/>`
- +`<line x1="-6" x2="394" y1="${cy}" y2="${cy}" stroke="${RED}" stroke-width="5"/><line x1="-6" x2="394" y1="${iso}" y2="${iso}" stroke="${BLUE}" stroke-width="5"/>`
- +lab(262,iso-26,'↑'+tk+'km',BLUE)+lab(262,cy+34,(ok>=0?'↑'+ok:'↓'+(-ok))+'km',RED);
-  if(t>=1)h+=`<line x1="-30" x2="-30" y1="${iso}" y2="${cy}" stroke="${BR}" stroke-width="3"/><line x1="-38" x2="-22" y1="${iso}" y2="${iso}" stroke="${BR}" stroke-width="3"/><line x1="-38" x2="-22" y1="${cy}" y2="${cy}" stroke="${BR}" stroke-width="3"/><rect x="-64" y="${(iso+cy)/2-21}" width="92" height="40" rx="14" fill="${BR}" stroke="#fff" stroke-width="3"/><text x="-18" y="${(iso+cy)/2+8}" text-anchor="middle" font-family="Pop" font-size="26" fill="#fff">179km</text>`;
+ const L=(p,q)=>p+(q-p)*k,iso=LL(L(a[1],b[1]),128)[1],orchard=LL(L(a[2],b[2]),128)[1],y00=isoY(0),orchard0=LL(YR[0][2],128)[1];
+ let h=mapPaths()+`<line x1="-6" x2="394" y1="${y00}" y2="${y00}" stroke="${BLUE}" stroke-width="2.5" stroke-dasharray="7 6" opacity=".6"/><line x1="-6" x2="394" y1="${orchard0}" y2="${orchard0}" stroke="${RED}" stroke-width="2.5" stroke-dasharray="3 7" opacity=".65"/><line x1="-6" x2="394" y1="${iso}" y2="${iso}" stroke="${BLUE}" stroke-width="5"/><line x1="-6" x2="394" y1="${orchard}" y2="${orchard}" stroke="${RED}" stroke-width="5" stroke-dasharray="12 7"/>`+lab(262,iso-12,'↑'+Math.round((L(a[1],b[1])-YR[0][1])*111)+'km',BLUE);
+  if(t>=1)h+=`<line x1="-30" x2="-30" y1="${iso}" y2="${orchard}" stroke="${BR}" stroke-width="3"/><line x1="-38" x2="-22" y1="${iso}" y2="${iso}" stroke="${BR}" stroke-width="3"/><line x1="-38" x2="-22" y1="${orchard}" y2="${orchard}" stroke="${BR}" stroke-width="3"/><rect x="-64" y="${(iso+orchard)/2-21}" width="92" height="40" rx="14" fill="${RED}" stroke="#fff" stroke-width="3"/><text x="-18" y="${(iso+orchard)/2+8}" text-anchor="middle" font-family="Pop" font-size="26" fill="#fff">179km</text>`+lab(262,orchard+32,'↓21km',RED);
  if(guess)h+=pin(...LL(...CEN[guess]),'내 짐작','#8a93a6',.9);m7.innerHTML=h}
  let finished7=false;
  const orchardOffsets=YR.map(row=>(row[2]-YR[0][2])*111),low=Math.min(-30,...orchardOffsets),high=Math.max(5,...orchardOffsets);
@@ -782,21 +703,11 @@ function draw7(t){const n=YR.length-1,f=t*n,i=Math.min(n,Math.floor(f)),k=f-i,a=
  $('#toWitness7').onclick=()=>go(6);
 
 /* 8 강원 V: 기온은 계속 올랐는데 강원 사과밭은 줄었다 늘었다 */
-function enterV(){const A=[861, 1240, 1163, 1347, 1394, 1408, 1536, 1213, 1217, 1097, 868, 670, 564, 559, 602, 593, 617, 552, 483, 461, 464, 536, 497, 427, 335, 289, 262, 225, 168, 159, 144, 125, 114, 184, 199, 216, 321, 434, 516, 522, 721, 831, 930, 947, 1092, 1124, 1579, 1630, 1679, 1748, 1953, 2214],T=[11.42, 10.07, 11.01, 10.97, 11.1, 9.26, 9.83, 11.2, 10.87, 9.94, 10.01, 9.66, 10.57, 10.7, 11.47, 11.35, 10.72, 10.73, 10.44, 11.86, 10.76, 10.56, 11.19, 12.14, 11.54, 11.18, 11.02, 11.1, 11.32, 11.89, 10.87, 11.63, 11.9, 11.58, 11.46, 10.86, 10.6, 10.62, 10.77, 11.88, 12.18, 12.18, 11.46, 11.29, 12.01, 11.68, 11.92, 11.59, 12.27, 12.83, 12.19],Y0=1975,Y1=2026,px=y=>56+(y-Y0)/(Y1-Y0)*520,ay=a=>172-a/2400*152,ty=v=>62-(v-9.2)/3.8*56,
- PT=[[1981,1536],[2007,114],[2026,2214]],TP=[[1975,1981,10.5],[1981,2007,11.0],[2007,2025,11.7]];
- const line=(ys,f,y0=Y0)=>ys.map((v,i)=>px(y0+i).toFixed(1)+','+f(v).toFixed(1)).join(' ');
- const grid=[0,1000,2000].map(g=>`<line x1="56" x2="576" y1="${ay(g)}" y2="${ay(g)}" stroke="#d9c9a6" stroke-width="${g?1.5:3}" ${g?'stroke-dasharray="5 6"':''}/><text x="48" y="${ay(g)+7}" text-anchor="end" font-size="20" fill="#8a6d55">${g?g.toLocaleString():'0'}</text>`).join('');
- const ticks=[1975,1981,2007,2026].map(y=>`<line x1="${px(y)}" x2="${px(y)}" y1="172" y2="180" stroke="#8a6d55" stroke-width="2"/>${y===1981?'':`<text x="${px(y)}" y="202" text-anchor="middle" font-size="20" fill="#6b2f1f">${y}</text>`}`).join('');
+function enterV(){const A=[1536,114,2214],years=[1981,2007,2026],X=years.map(y=>58+(y-1981)/45*296),ay=a=>145-a/2500*120;
+ const dots=A.map((a,i)=>`<circle cx="${X[i].toFixed(1)}" cy="${ay(a).toFixed(1)}" r="6" fill="${RED}" stroke="#fff" stroke-width="3"/>`).join('');
  const v=$('#vchart');v.classList.remove('drawn');
- v.innerHTML=`<div class="v-main"><div class="vh rd">강원 전체 사과밭 넓이 <small>(ha, 해마다)</small></div><svg class="vl two" viewBox="0 0 600 208" aria-hidden="true">${grid}
- <line x1="${px(2021)}" x2="${px(2021)}" y1="18" y2="172" stroke="#a89a8a" stroke-width="2" stroke-dasharray="4 5"/>
- <polyline pathLength="600" points="${line(A,ay)}" fill="none" stroke="${RED}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
- ${PT.map(([y,a])=>`<circle cx="${px(y).toFixed(1)}" cy="${ay(a).toFixed(1)}" r="8" fill="${RED}" stroke="#fff" stroke-width="3"/>`).join('')}${ticks}</svg>
- <div class="v3">${PT.map(([y,a])=>`<span><b class="rd">${a.toLocaleString()}ha</b><i>${y}년</i></span>`).join('')}</div>
- <p class="vnote">세로 점선: 2021년부터 조사 방식이 바뀌어 면적이 한 번에 늘었어요.</p></div>
- <div class="v-secondary"><span>같은 기간 춘천 기온은 올랐어요</span><svg viewBox="0 0 600 68" aria-hidden="true"><polyline points="${line(T,ty)}" fill="none" stroke="#9dbbe6" stroke-width="2.5" stroke-linejoin="round"/>
- ${TP.map(([a,b,m])=>`<line x1="${px(a)}" x2="${px(b)}" y1="${ty(m)}" y2="${ty(m)}" stroke="${BLUE}" stroke-width="6" stroke-linecap="round"/>`).join('')}</svg>
- <small>굵은 선은 기간 평균 <b>10.5℃ → 11.0℃ → 11.7℃</b> · 가는 선은 해마다 기온</small></div>`;
+ v.innerHTML=`<div class="v-main"><div class="vh rd">강원 전체 사과밭 넓이</div><svg class="vl two" viewBox="0 0 400 190" role="img" aria-label="0ha 기준, 1981년 1,536ha, 2007년 114ha, 2026년 2,214ha. 연도 간 간격과 높이를 수치에 맞춰 표시한 세 시점 그래프"><g fill="none" stroke="#d8cbb0" stroke-width="1.5"><path d="M48 25H364M48 85H364M48 145H364"/></g><g fill="#72584a" font-family="sans-serif" font-size="13" text-anchor="end"><text x="43" y="29">2,500</text><text x="43" y="89">1,250</text><text x="43" y="149">0</text></g><text x="8" y="14" fill="#72584a" font-size="12" font-family="sans-serif">ha</text><polyline points="${X.map((x,i)=>x.toFixed(1)+','+ay(A[i]).toFixed(1)).join(' ')}" fill="none" stroke="${RED}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>${dots}<g fill="${RED}" font-family="sans-serif" font-size="17" font-weight="700" text-anchor="middle">${A.map((a,i)=>`<text x="${X[i].toFixed(1)}" y="${(ay(a)-13).toFixed(1)}">${a.toLocaleString()}</text>`).join('')}</g><g fill="#72584a" font-family="sans-serif" font-size="14" text-anchor="middle">${years.map((y,i)=>`<text x="${X[i].toFixed(1)}" y="177">${y}</text>`).join('')}</g></svg><p class="v-source">사과 재배면적 · 통계청 KOSIS · 1981·2007·2026년 세 시점</p></div>
+ <div class="v-secondary"><span>춘천 연평균 기온도 달라졌어요</span><small>1975~1981년 10.5℃ · 1981~2007년 11.0℃ · 2007~2025년 11.7℃ (각 기간 평균)</small></div>`;
  void v.offsetWidth;v.classList.add('drawn');say([['nar','기온은 계속 올랐지만 강원 사과밭은 <b>1,536 → 114 → 2,214ha</b>. 한 번 크게 줄었다가 다시 늘었어요.']],()=>{box.hidden=true;measure()})}
 $('#toMeet8').onclick=()=>{addFact('v');addFact('yanggu');go(8)};
 
@@ -809,27 +720,10 @@ function enter8(){const ks=WIT.map(w=>w.k);
 function kick(){const L=$('#slotL');L.classList.remove('kick');void L.offsetWidth;L.classList.add('kick');light('chef1');
  setTimeout(()=>{$('#sign').classList.add('broke');
   $$('#boom .dot').forEach((d,i)=>{const a=-Math.PI*(.15+.7*i/4);const r=$('#sign').offsetWidth*.62;d.style.transform=`translate(${Math.cos(a)*r}px,${Math.sin(a)*r*.7}px)`});
-   say([['chef1','어딜 날씨 탓<b>만</b> 해요!!',{shout:'어딜 날씨<br>탓<span style="font-size:1.3em">만</span> 해요!!'}],['farmer','아이고… 다른 사정도 살펴봐야겠구나.'],['chef1','사과는 <b>날씨만</b> 따라 움직이지 않았어요!',{big:1}],['nar','우리가 본 사례는 다른 이유들이 실제로 작동하는 모습을 보여 줘요. 하지만 전국의 변화에 각각 얼마나 영향을 줬는지는 아직 몰라요.']],()=>ask([['탐험 수첩 정리하기','',()=>go(9)]]))},RM?0:260)}
+   say([['chef1','어딜 날씨 탓<b>만</b> 해요!!',{shout:'어딜 날씨<br>탓<span style="font-size:1.3em">만</span> 해요!!'}],['farmer','아이고… 다른 사정도 살펴봐야겠구나.'],['chef1','사과는 <b>날씨만</b> 따라 움직이지 않았어요!',{big:1}],['nar','우리가 본 사례는 다른 이유들이 실제로 작동하는 모습을 보여 줘요. 하지만 전국의 변화에 각각 얼마나 영향을 줬는지는 아직 몰라요.']],()=>ask([['결론 보기','',()=>go(9)]]))},RM?0:260)}
 
-/* 9 커튼콜: 모은 단서를 수첩 한 장씩 넘긴다 */
-let bookPage=0;
-const BOOK=[
- {label:'확인한 방향',body:'기온선은 <b class="bl">북쪽 158km</b>, 사과밭 중심은 <b class="rd">남쪽 21km</b>. 사과밭은 기온선을 따라가지 않았습니다.',source:'KOSIS·ERA5 직접 계산 · 1975→2026년 비교'},
- {label:'병은 밭을 어떻게 줄였나',body:'과수화상병에 걸린 나무는 뽑아 묻고 과원 일부 또는 전체를 폐원합니다. 충주에서는 2018~2024년 <b class="rd">358ha</b>가 폐원됐습니다.',source:lk('rdaTech')+' · '+lk('rda25')+' · 충주 사례'},
- {label:'다른 이유도 있었나',body:'영주에서는 일부 사과밭이 고추·담배밭으로 바뀌었습니다. 고령화에 따른 폐원과 도시 확대도 밭을 줄였습니다.',source:lk('maeil99')+' · '+lk('dailian')+' · '+lk('maeil18')},
- {label:'강원에서는 무슨 일이 있었나',body:'강원 사과밭은 <b>1,536 → 114 → 2,214ha</b>. 한 번 줄었다가 다시 늘었습니다. 영천에서 양구로 옮겨 심은 농부도 있습니다.',source:'KOSIS 1981·2007·2026 · '+lk('mbc')},
- {label:'아직 모르는 것',body:'경기·충청의 몫은 <b>40칸 → 15칸</b>. 날씨·수익·고령화·병·도시가 각각 얼마나 영향을 줬는지는 아직 모릅니다.',source:'KOSIS 시도별 사과 재배면적 · 1975→2026년'}
-];
-function showBookPage(){bookPage=Math.max(0,Math.min(bookPage,BOOK.length-1));const p=BOOK[bookPage];$('#pageCount').textContent=`${bookPage+1} / ${BOOK.length}`;
- $('#pageBody').innerHTML=`<div class="pageeyebrow">${p.label}</div><p>${p.body}</p><small class="src">${p.source}</small>`;
- $('#pageBody').style.animation='none';void $('#pageBody').offsetWidth;$('#pageBody').style.animation='';$('#notePrev').disabled=bookPage===0;$('#noteNext').disabled=bookPage===BOOK.length-1;
-}
-function turnBook(n){bookPage+=n;showBookPage();$('#s10 .notebook').scrollIntoView({block:'start',behavior:RM?'instant':'smooth'})}
-$('#notePrev').onclick=()=>turnBook(-1);$('#noteNext').onclick=()=>turnBook(1);
-let bookTouch=null;
-$('#s10 .notebook').addEventListener('touchstart',e=>{bookTouch={x:e.touches[0].clientX,y:e.touches[0].clientY}},{passive:true});
-$('#s10 .notebook').addEventListener('touchend',e=>{if(!bookTouch)return;const dx=e.changedTouches[0].clientX-bookTouch.x,dy=e.changedTouches[0].clientY-bookTouch.y;bookTouch=null;if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.5)turnBook(dx<0?1:-1)},{passive:true});
-function enter9(){bookPage=0;showBookPage();$('#refs').innerHTML=Object.keys(SRC).map(lk).join(' · ')}
+/* 9 맺음말 */
+function enter9(){$('#refs').innerHTML=Object.keys(SRC).map(lk).join(' · ')}
 
 /* ── 무대 진행: 커튼이 촥 닫혔다 열린다 ── */
 const SC=$$('.sc'),N=SC.length;let cur=-1,hist=[];
@@ -844,7 +738,7 @@ function show(i){requestAnimationFrame(()=>requestAnimationFrame(fitScene));cons
 const CUE={
  3:{k:'돋보기 ①',i:'지도',t:'사과밭은 정말<br><em>북쪽</em>으로 갔을까?',s:'편지에는 날씨 때문에 옮긴다고 적혀 있어요.'},
  5:{k:'돋보기 ②',i:'지도',t:'사과밭도 정말<br><em>북쪽</em>으로 갔을까?',s:'재배면적의 중심을 연도별로 확인해요.'},
- 6:{k:'돋보기 ③',i:'날씨',t:'그렇다면<br><em>왜</em> 달랐을까?',s:'다섯 증언을 모아 봐요.'},
+ 6:{k:'돋보기 ③',i:'날씨',t:'날씨 밖에는<br><em>무엇</em>이 있을까?',s:'다섯 사례를 살펴봐요.'},
  7:{k:'돋보기 ④',i:'V',t:'강원 사과밭은<br>날씨 따라 <em>쭉</em> 늘었을까?',s:'기온과 사과밭 넓이를 나란히 놓아 봐요.'},
  8:{k:'사건 정리',i:'사과값',t:'날씨는 이유 <em>하나</em>,<br>모은 단서는 <em>다섯</em>',s:'이제 농장주에게 따지러 가요!'}};
 function lens(i){return new Promise(res=>{const c=CUE[i],L=$('#lens');$('#lensK').textContent=c.k;$('#lensI').innerHTML=icon(c.i,70);$('#lensT').innerHTML=c.t;$('#lensS').textContent=c.s;
@@ -858,7 +752,7 @@ function go(i,back,quick){if(i===cur)return;if(!back&&cur>=0)hist.push(cur);
   if(CUE[i]&&!back){box.hidden=true;lens(i).then(open)}else open()},400)}
 $('#start').onclick=()=>go(1);
 $('#prev').onclick=()=>{if(hist.length)go(hist.pop(),true)};
-$('#again').onclick=()=>{got.clear();$('#ncount').textContent=0;guess=null;$('#surveyEcho').hidden=true;$('#g3').innerHTML='';m3.querySelectorAll('path').forEach(p=>p.classList.remove('sel'));$$('#chips .chip').forEach(c=>c.classList.remove('on'));hist=[];go(0,true)};
+$('#again').onclick=()=>{got.clear();guess=null;$('#surveyEcho').hidden=true;$('#g3').innerHTML='';m3.querySelectorAll('path').forEach(p=>p.classList.remove('sel'));$$('#chips .chip').forEach(c=>c.classList.remove('on'));hist=[];go(0,true)};
 function moreCheck(){const s=SC[cur];if(!s){return}const m=s.scrollHeight-s.clientHeight-s.scrollTop>24;$('#more').hidden=!m}
 SC.forEach(s=>s.addEventListener('scroll',moreCheck,{passive:true}));new ResizeObserver(moreCheck).observe($('#app'));setInterval(moreCheck,700);
 $('#more').onclick=()=>{const s=SC[cur];s.scrollBy({top:s.clientHeight*.7,behavior:RM?'auto':'smooth'})};
@@ -873,6 +767,8 @@ const fitMO=new MutationObserver(()=>requestAnimationFrame(fitScene));SC.forEach
 addEventListener('resize',fitScene);
 window.goScene=go;
 show(0);
+const directFactor=['weather','income','labor','disease','city'].indexOf(location.hash.replace('#report-',''));
+if(location.hash.startsWith('#report-')&&directFactor>=0){show(6);renderReport(directFactor)}
 }
 </script>
 </body></html>
